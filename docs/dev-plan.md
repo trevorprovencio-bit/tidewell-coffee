@@ -1,14 +1,25 @@
 # Tidewell Coffee website: development plan
 
-Draft for Trevor's review, Nov 25, 2026. Nothing in here is built yet. Prices were read on the linked pages on Nov 25 and can change.
+Draft for Trevor's review, Nov 25, 2026, updated Nov 28. Nothing in here is built yet. Prices were read on the linked pages on Nov 25 and can change.
 
 ## The short version
 
-- **Store:** WooCommerce runs the shop (bags of coffee now, more later). That means WordPress, so the site moves off GitHub Pages to a PHP host. Hostinger is the suggested pick, since Trevor already uses it.
+- **What we sell online:** bagged Tidewell coffee is the main online product: Signature Blend, Dreamy Dayz, Costa Sur and Decaf. In person the line is now sandwiches, juices, deli and coffee, and grocery is dropped (Trevor, Nov 28).
+- **Store:** WooCommerce runs the shop, on WordPress hosted at Hostinger. Hostinger's own WordPress hosting page says its WordPress plans (Premium, Unlimited and Cloud) support WooCommerce, installed as the free plugin from the WordPress dashboard (read Nov 28). The site moves off GitHub Pages to make room for it.
 - **Square account:** Tidewell gets its own Square account, separate from Bodega's (Trevor, Nov 25).
 - **Payments and stock:** the official WooCommerce Square plugin takes card, Apple Pay and Google Pay payments into Square, and keeps products, prices and stock in sync. Square is the system of record, so the bags on the Bodega shelf and the bags sold online come out of one count.
 - **Catering:** the catering page keeps its design, and the placeholder quote form is swapped for the Flashquotes intake form. Flashquotes only captures leads and builds quotes; every deposit, invoice and payment goes through Square (Trevor's call, Nov 25).
-- **Menu:** the menu page rework toward Ephraim's sample menu is happening separately, in its own pull request. This plan only plans around it.
+- **Menu:** the cafe menu is handled outside this plan. This plan only plans around it.
+
+## Roadmap at a glance
+
+1. **Setup:** confirm the domain, move it to Hostinger, WordPress on staging, Tidewell's own Square account with the coffee bags in its catalog.
+2. **Theme:** port the current design into a WordPress theme.
+3. **Coffee store:** WooCommerce plus the Square plugin, selling the bags, with Square holding stock and payments.
+4. **Catering:** Flashquotes form on the catering page for leads and quotes only; deposits and balances invoiced from Square.
+5. **Launch:** domain live, a real test order, legal pages updated, GitHub Pages off.
+
+Each step is spelled out under Phases below.
 
 ## Where the site is today
 
@@ -19,7 +30,7 @@ Read from the repo and from Trevor's earlier Claude Code sessions ("Homepage des
 - **Catering page is built:** navy hero, three steps, three services, FAQ and a placeholder form. The code already says the form will be replaced by the Flashquotes intake form.
 - **Decided in "Homepage design inspiration":** nav split into two groups around the centred logo (Shop coffee, Cafe menu, Catering on the left; Visit, Our story, Contact and the Bag on the right). Both location pages got a navy "menu board" with dotted price leaders and line art.
 - **Decided in "Design system":** the Tidewell design system now has a golden-ratio type scale (`font-size-10` to `font-size-110`, each 16 × φ^(n/2)), `phi` ratio tokens and logo construction rules. The WordPress theme should use those tokens rather than new values.
-- **Build status:** the deploy of commit `6cfae0a` (the split nav) failed on Nov 25 with a server error on GitHub's side. The empty commit pushed afterwards (`5a01293`) didn't start a new run, so the live site still shows the version before the split nav. Re-running the failed job from the repo's Actions tab should publish it. This goes away once the site leaves GitHub Pages, but it's worth fixing now so the current site is right while the store is built.
+- **Build status:** the Nov 25 deploy failure (a server error on GitHub's side) has cleared. The deploys on Nov 26 all succeeded, so the live site is current.
 
 ## Architecture
 
@@ -61,7 +72,7 @@ Grinds (whole bean, drip, espresso and so on) become variations of each coffee i
 
 ### Hosting
 
-Hostinger's WordPress plans support WooCommerce ([WordPress hosting](https://www.hostinger.com/wordpress-hosting), [pricing](https://www.hostinger.com/pricing)). On Nov 25 the Black Friday prices were:
+Yes, WooCommerce works inside Hostinger. Its [WordPress hosting](https://www.hostinger.com/wordpress-hosting) page says the Premium, Unlimited and Cloud plans support WooCommerce, and that you install the free WooCommerce plugin from the WordPress dashboard (checked Nov 28). Hostinger also sells a separate managed WooCommerce plan with one-click store setup, which this plan doesn't need. On Nov 25 the Black Friday [prices](https://www.hostinger.com/pricing) were:
 
 | Plan | Intro price | Renews at | Term |
 |---|---|---|---|
@@ -69,7 +80,7 @@ Hostinger's WordPress plans support WooCommerce ([WordPress hosting](https://www
 | Unlimited | $2.79/mo ($133.92 upfront) | $16.99/mo | 48 months |
 | Cloud Startup | $7.99/mo ($383.52 upfront) | $25.99/mo | 48 months |
 
-The comparison table lists ecommerce features as not available on Premium and included on Unlimited and Cloud Startup, so **Unlimited is the floor** for the store. If Trevor already has a Hostinger plan with room for another site, it may cost nothing extra. Those prices are a time-limited sale.
+WooCommerce itself runs on all three, but Hostinger's comparison table lists its ecommerce features as not available on Premium and included on Unlimited and Cloud Startup, so **Unlimited is the suggested floor** for the store. If Trevor already has a Hostinger plan with room for another site, it may cost nothing extra. Those prices are a time-limited sale.
 
 ## Costs
 
@@ -82,7 +93,7 @@ The comparison table lists ecommerce features as not available on Premium and in
 | Flashquotes | Free plan, or Plus $49, Pro $99, Scale $199 a month billed annually; 14-day trial | [Flashquotes pricing](https://flashquotes.com/pricing) |
 | Catering invoices (Square) | 2.9% + 30¢ per paid invoice on Square Plus or Premium, 3.3% + 30¢ on Square Free | [Square fees](https://squareup.com/help/us/en/article/5068) |
 | Flashquotes payments | Not used. Its 3% platform fee and Stripe processing only apply to payments taken in Flashquotes | [Flashquotes pricing](https://flashquotes.com/pricing) |
-| Domain | tidewellcoffee.com is Tidewell's; a transfer to Hostinger normally includes a year's renewal at its .com price, not checked yet | Trevor, Nov 25 |
+| Domain | Already owned (tidewellcoffee.com or tidewellcoffeeco.com, to confirm). A transfer to Hostinger normally includes a year's renewal at its .com price, not checked yet | Trevor, Nov 25 and 28 |
 
 Nothing here has been bought or signed up for.
 
@@ -107,21 +118,21 @@ Flashquotes lists no Square integration, so the hand-off from an accepted quote 
 
 ## Menu page
 
-Pull request #1 is reworking `menu.html` toward Ephraim's sample menu: two columns, dotted leaders, and the full drink list with matcha, specialty lattes, teas and refreshers, add-ons and whole bean coffee. This plan doesn't touch that file.
+The cafe menu on `main` has since been restyled after the printed menu card, and pull request #1 (the earlier rework toward Ephraim's sample menu) is still open. Whichever version Trevor keeps, this plan doesn't touch `menu.html`.
 
-Once it merges, the menu becomes a WordPress page template with the same markup. The cafe menu is for drinks made at the cart and in the shop, so it stays content on the site and isn't sold through WooCommerce. The whole bean section can link each coffee to its shop page.
+In WordPress the menu becomes a WordPress page template with the same markup. The cafe menu is for drinks made at the cart and in the shop, so it stays content on the site and isn't sold through WooCommerce. The whole bean section can link each coffee to its shop page.
 
-Worth checking while that lands: the sample menu lists the whole bean coffees as Dreamy Dayz (Honduras), Signature Blend (Costa Rica) and Decaf (Mexico Chiapas), while the shop data in `base.js` also has Costa Sur (Mexico). Square's catalog should have the final lineup before sync goes live.
+Worth checking: the sample menu lists the whole bean coffees as Dreamy Dayz (Honduras), Signature Blend (Costa Rica) and Decaf (Mexico Chiapas), while the shop data in `base.js` also has Costa Sur (Mexico). Since bags are now the main online product, Square's catalog should have the final lineup before sync goes live.
 
 ## Phases
 
-### Phase 0: fix and decide (this week)
-- Re-run the failed GitHub Pages deploy so the split nav goes live.
-- Merge the menu page pull request (#1) once it's reviewed.
+### Phase 0: decide (this week)
+- Decide on the menu page pull request (#1), since `main` has its own newer menu.
 - Trevor answers the open questions below.
 
 ### Phase 1: set up the foundations
-- **Trevor: move tidewellcoffee.com to Hostinger.** The domain is Tidewell's and currently sits in another account at its current registrar. A transfer needs:
+- **Trevor: confirm the domain.** Is it tidewellcoffee.com or tidewellcoffeeco.com? Check which one Tidewell actually owns before starting the transfer, since a transfer is started on one exact name.
+- **Trevor: move the domain to Hostinger.** The domain is Tidewell's and currently sits in another account at its current registrar. A transfer needs:
   - the domain unlocked at the current registrar, and privacy protection off if it blocks the transfer;
   - the transfer authorisation (EPP) code from the current registrar, entered when starting the transfer in Hostinger;
   - the registrant email reachable, since the approval mail goes there;
@@ -130,7 +141,7 @@ Worth checking while that lands: the sample menu lists the whole bean coffees as
   Transfers usually take a few days. The site can launch on the domain before it finishes by pointing DNS at Hostinger.
 - Hosting plan and a WordPress install on a staging address.
 - A Square sandbox app for testing, then Tidewell's own Square account (separate from Bodega's).
-- Set up the coffees in Square with grind variations, SKUs, prices, images and stock.
+- Set up the coffee bags in Square with grind variations, SKUs, prices, images and stock. These are the launch catalog.
 
 ### Phase 2: theme port
 - Turn the current pages into a WordPress theme in this repo: header and footer from `base.js`, the design tokens from `base.css` and the design system, then each page as a template.
@@ -147,13 +158,13 @@ Worth checking while that lands: the sample menu lists the whole bean coffees as
 - Run one test end to end: form, quote, accepted quote, Square deposit invoice, Square balance invoice.
 
 ### Phase 5: launch
-- Point tidewellcoffee.com at the WordPress site, install SSL, redirect the old GitHub Pages addresses.
+- Point the confirmed domain at the WordPress site, install SSL, redirect the old GitHub Pages addresses.
 - One real order with a real card, refunded.
 - Update privacy and terms for online sales, then switch GitHub Pages off.
 
 ## Open questions for Trevor
 
-1. **What sells online at launch:** just the coffee bags, or also merch, gift cards or subscriptions?
+1. **Beyond the bags:** coffee bags are the main online product. Anything else at launch, such as merch, gift cards or subscriptions?
 2. **Shipping or pickup:** ship bags, offer pickup at Bodega and the cart, or both?
 3. **Hosting:** use an existing Hostinger plan, or start a new one for Tidewell?
 
