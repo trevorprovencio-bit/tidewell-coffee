@@ -1,6 +1,6 @@
 # Tidewell Coffee website: development plan
 
-Draft for Trevor's review, Nov 25, 2026, updated Nov 28. Nothing in here is built yet. Prices were read on the linked pages on Nov 25 and can change.
+Draft for Trevor's review, Nov 25, 2026, updated Nov 28 (Square connection and shipping added). Nothing in here is built yet. Prices were read on the linked pages on Nov 25 and can change.
 
 ## The short version
 
@@ -8,6 +8,7 @@ Draft for Trevor's review, Nov 25, 2026, updated Nov 28. Nothing in here is buil
 - **Store:** WooCommerce runs the shop, on WordPress hosted at Hostinger. Hostinger's own WordPress hosting page says its WordPress plans (Premium, Unlimited and Cloud) support WooCommerce, installed as the free plugin from the WordPress dashboard (read Nov 28). The site moves off GitHub Pages to make room for it.
 - **Square account:** Tidewell gets its own Square account, separate from Bodega's (Trevor, Nov 25).
 - **Payments and stock:** the official WooCommerce Square plugin takes card, Apple Pay and Google Pay payments into Square, and keeps products, prices and stock in sync. Square is the system of record, so the bags on the Bodega shelf and the bags sold online come out of one count.
+- **Pickup and shipping:** most online orders are bought online and picked up at the shop, with one flat shipping rate as the second choice (Trevor, Nov 28).
 - **Catering:** the catering page keeps its design, and the placeholder quote form is swapped for the Flashquotes intake form. Flashquotes only captures leads and builds quotes; every deposit, invoice and payment goes through Square (Trevor's call, Nov 25).
 - **Menu:** the cafe menu is handled outside this plan. This plan only plans around it.
 
@@ -82,6 +83,72 @@ Yes, WooCommerce works inside Hostinger. Its [WordPress hosting](https://www.hos
 
 WooCommerce itself runs on all three, but Hostinger's comparison table lists its ecommerce features as not available on Premium and included on Unlimited and Cloud Startup, so **Unlimited is the suggested floor** for the store. If Trevor already has a Hostinger plan with room for another site, it may cost nothing extra. Those prices are a time-limited sale.
 
+## What we need from Square to connect the site
+
+Read on Square's and WooCommerce's own documentation on Nov 28. The short answer: with the official plugin, Tidewell needs a Square account and its owner's sign-in, not API keys.
+
+**Keys and tokens are never pasted into chat or committed to this repo.** Anything Square issues (application IDs, access tokens, application secrets) is typed straight into the WooCommerce settings screen in WordPress or kept in Square's own dashboard. Square's own page says "You must protect access tokens and store them securely" and "Don't hardcode access tokens in your code."
+
+### Before connecting
+
+- **Tidewell's own Square account**, separate from Bodega's, with its business location set up. The plugin links one Square location per site, and only products and stock assigned to that location sync, so the coffee bags have to be on Tidewell's location ([setup guide](https://woocommerce.com/document/woocommerce-square/setup-and-configuration-of-the-woocommerce-square/)).
+- **The account owner does the connecting.** The setup guide says "You must be the account owner to authorize this connection."
+- **Site requirements** from the same guide: an SSL certificate (HTTPS), WooCommerce 9.4 or newer, WordPress 5.8 or newer, PHP 7.4 or newer, and background processing on the server for automatic product sync. Hostinger's plans cover these, but we check them on staging.
+- **Matching currency and country:** the store's currency has to match the Square account's, and the shop has to be in a supported country, which includes the US ([troubleshooting](https://woocommerce.com/document/woocommerce-square/troubleshooting/)).
+
+### The plugin path (recommended)
+
+1. Install the WooCommerce Square plugin from the WordPress dashboard.
+2. In WooCommerce > Settings > Square, click **Connect to Square**.
+3. Sign in to Tidewell's Square account and click **Allow**. This is Square's standard sign-in-and-approve flow (OAuth), so nobody copies a key anywhere. The guide doesn't list the exact permissions; it says the plugin "needs access to much of the data in your Square account" (catalog, stock, payments and orders).
+4. Back in WordPress, pick Tidewell's business location and set the sync options from "Square sync, in detail" above.
+
+No Square developer account, application ID or access token is needed for the live store on this path.
+
+### Testing first (sandbox)
+
+To test without real money, the plugin has a **Sandbox** environment setting. That needs two values from Square's [Developer Console](https://developer.squareup.com/docs/devtools/developer-dashboard): a **Sandbox Application ID** and a **Sandbox Access Token**, both from a free developer app. The Developer Console also gives a default sandbox test account with its own test Square Dashboard. Both values go only into the plugin's settings screen. Once testing is done, the site switches to Production and connects with the sign-in above.
+
+### If we ever build a custom integration instead
+
+Only needed if the plugin can't do something we want. Square's [access tokens page](https://developer.squareup.com/docs/build-basics/access-tokens) says that for an integration that only touches your own Square account, a personal access token is fine for production. It would need:
+
+- a developer app in the Developer Console, which gives an **application ID**;
+- a **sandbox access token** for testing and a **production access token** for live, one per app; Square warns that a production token "can be used to impersonate the account owner and gain full access to account resources";
+- the right address for each: `connect.squareupsandbox.com` for sandbox, `connect.squareup.com` for live.
+
+Square's sign-in flow ([OAuth overview](https://developer.squareup.com/docs/oauth-api/overview), [moving to production](https://developer.squareup.com/docs/oauth-api/movetoprod)) is meant for apps that serve other sellers, so we wouldn't need it for Tidewell's own account. The plugin path avoids all of this.
+
+## Shipping and pickup
+
+Trevor, Nov 28: "I think a lot of it would just be more buy it and pick it up." So **local pickup is the main option**, with **one simple flat shipping rate** as the second choice for now. Live carrier rates and printed labels wait until shipping volume makes them worth it.
+
+The Square plugin handles payments and syncs products and stock. It doesn't do shipping. Shipping and pickup are set in WooCommerce itself, in shipping zones ([shipping zones](https://woocommerce.com/document/setting-up-shipping-zones/)).
+
+### At launch: built into WooCommerce, no extra plugins
+
+- **Local pickup (main option):** a core WooCommerce shipping method that lets the customer collect the order themselves. It can be free or carry a small fee, and by default tax is worked out from the store's address ([local pickup](https://woocommerce.com/document/local-pickup/)). Pickup at Bodega first; the cart could be added later.
+- **Flat rate (second option):** one standard price per order. It can also be set per item or per shipping class, for example a 2 lb bag costing more than a 12 oz bag ([flat rate](https://woocommerce.com/document/flat-rate-shipping/)).
+- **Free shipping:** also built in, if Trevor wants it on bigger orders later.
+- **Local delivery, maybe later:** a zone can be limited to specific ZIP codes, so a nearby-delivery option is possible without a plugin.
+
+### Later, only if shipping grows
+
+- **[WooCommerce Shipping](https://woocommerce.com/document/woocommerce-shipping/):** free extension for buying and printing labels from the order screen at discounted commercial rates (USPS, UPS, DHL Express, and some FedEx). You pay only for the labels, charged to the WordPress.com account that connects the site. It's for US stores only, and it does not show live rates at checkout.
+- **Live rates at checkout:** that takes a separate carrier extension, such as the USPS, UPS or FedEx shipping methods.
+- **[Shippo](https://woocommerce.com/products/shippo/):** another option for multi-carrier labels with discounted rates; it needs a Shippo account. Its listing doesn't say whether it shows live rates at checkout.
+
+Nothing has been picked or bought.
+
+### Decisions for Trevor
+
+1. **Pickup details:** which locations (Bodega only, or the cart too), pickup hours, and whether pickup is free.
+2. **The flat rate:** one price per order, or more for bigger bags? And whether orders over a certain amount ship free.
+3. **Bag weights:** the bag sizes sold online and each one's shipped weight, so the rate covers postage.
+4. **Boxes or mailers:** what the bags ship in, and how many fit in each.
+5. **Where we ship:** US only to start, or wider.
+6. **Carrier:** USPS is usual for coffee bags, but that only matters once labels come in.
+
 ## Costs
 
 | Piece | Cost | Where it came from |
@@ -140,7 +207,7 @@ Worth checking: the sample menu lists the whole bean coffees as Dreamy Dayz (Hon
   - the domain not registered or transferred in the last 60 days, which blocks a transfer.
   Transfers usually take a few days. The site can launch on the domain before it finishes by pointing DNS at Hostinger.
 - Hosting plan and a WordPress install on a staging address.
-- A Square sandbox app for testing, then Tidewell's own Square account (separate from Bodega's).
+- A Square sandbox app for testing, then Tidewell's own Square account (separate from Bodega's). See "What we need from Square to connect the site" above.
 - Set up the coffee bags in Square with grind variations, SKUs, prices, images and stock. These are the launch catalog.
 
 ### Phase 2: theme port
@@ -150,7 +217,7 @@ Worth checking: the sample menu lists the whole bean coffees as Dreamy Dayz (Hon
 
 ### Phase 3: store and sync
 - Install WooCommerce and the Square plugin, set Square as the system of record, import the catalog, turn on stock sync and order sync.
-- Shipping rates, local pickup at Bodega, tax settings, order and shipping emails.
+- Local pickup at Bodega as the main option, one flat shipping rate, tax settings, order and pickup emails. See "Shipping and pickup" above.
 - Test orders on the sandbox: card, Apple Pay, Google Pay, a refund, a counter sale that drops online stock.
 
 ### Phase 4: catering
@@ -165,7 +232,7 @@ Worth checking: the sample menu lists the whole bean coffees as Dreamy Dayz (Hon
 ## Open questions for Trevor
 
 1. **Beyond the bags:** coffee bags are the main online product. Anything else at launch, such as merch, gift cards or subscriptions?
-2. **Shipping or pickup:** ship bags, offer pickup at Bodega and the cart, or both?
+2. **Pickup and shipping details:** pickup is the main option. The details still open are listed under "Shipping and pickup" above.
 3. **Hosting:** use an existing Hostinger plan, or start a new one for Tidewell?
 
 ## Suggestions (for Trevor to pick from, not decisions)
@@ -173,7 +240,6 @@ Worth checking: the sample menu lists the whole bean coffees as Dreamy Dayz (Hon
 These are ideas, not part of the plan above. Pick any, or none.
 
 - **Coffee subscriptions:** monthly bags are the most natural repeat sale for a roaster. The Square plugin supports WooCommerce Subscriptions, which is a paid extension I haven't priced.
-- **Pickup at Bodega and the cart:** "order online, grab it with your latte" costs nothing to ship and brings people into the shop.
 - **Real hours for San Marcos:** `base.js` still shows "Hours to be added" for the cart.
 - **Local search:** add LocalBusiness structured data for both locations and keep the Google Business profiles matching the site's hours and addresses.
 - **Lighter photos:** a few full-size photos in `assets/photos` are close to 1 MB each. Serving the `web/` versions everywhere, plus WebP, would speed up phones.
