@@ -1,6 +1,6 @@
 # Tidewell Coffee website: development plan
 
-Draft for Trevor's review, Nov 25, 2026, updated Nov 28 (Square connection and shipping added). Nothing in here is built yet. Prices were read on the linked pages on Nov 25 and can change.
+Draft for Trevor's review, Nov 25, 2026, updated Nov 28 (Square connection and shipping added) and Nov 30 (ordering and paying on the site). Nothing in here is built yet. Prices were read on the linked pages on Nov 25 and can change.
 
 ## The short version
 
@@ -67,7 +67,7 @@ From the plugin's own pages ([listing](https://wordpress.org/plugins/woocommerce
 - **Timing:** WooCommerce checks Square on an interval we set. A bag sold at the counter shows up online at the next check, not instantly, so we keep a small buffer on low stock.
 - **Rules it needs:** every synced item needs a unique SKU in Square, and stock edited by hand in WooCommerce gets overwritten. So stock is only ever changed in Square.
 - **Payments:** card, Apple Pay and Google Pay through Square, with saved cards for returning customers.
-- **Orders:** sending online orders to Square with fulfilment details is an option that's off by default. We turn it on so online orders land in Square. Whether they show on the Bodega POS screen needs testing on the real account, as the docs don't say.
+- **Orders:** sending online orders to Square with fulfilment details is an option that's off by default. We turn it on so online orders land in Square. Whether they show on the counter's order screen needs testing on the real account. See "Ordering and paying on the site" below.
 
 Grinds (whole bean, drip, espresso and so on) become variations of each coffee in Square, each with its own SKU, so the grind picker on the product page maps straight across.
 
@@ -118,6 +118,41 @@ Only needed if the plugin can't do something we want. Square's [access tokens pa
 - the right address for each: `connect.squareupsandbox.com` for sandbox, `connect.squareup.com` for live.
 
 Square's sign-in flow ([OAuth overview](https://developer.squareup.com/docs/oauth-api/overview), [moving to production](https://developer.squareup.com/docs/oauth-api/movetoprod)) is meant for apps that serve other sellers, so we wouldn't need it for Tidewell's own account. The plugin path avoids all of this.
+
+## Ordering and paying on the site
+
+Trevor, Nov 30: "how to connect the Square the Square online menu to the website so people can actually order and pay all inside of the website?" Read on Square's and WooCommerce's own documentation on Nov 30.
+
+The answer is the same WooCommerce Square plugin. Customers browse, add to cart, check out and pay on the Tidewell site. Square holds the menu, takes the money and receives the order. Nobody is sent to a separate Square Online page.
+
+### How it fits together
+
+1. **The menu lives in Square.** Items, prices, photos, categories and stock are set up in Tidewell's Square account, on Tidewell's location.
+2. **Square pushes it to the site.** With Square set as the system of record, changes made in Square pull into WooCommerce, and stock is read-only on the site ([sync settings](https://woocommerce.com/document/woocommerce-square/sync-settings/)). So menu and price changes are made in Square, and page design, copy around the products and the checkout are made in WordPress. WooCommerce checks Square for changes on a set interval, so an edit shows up at the next check, not instantly.
+3. **Customers pay on the site.** The plugin adds Square as the payment method on the WooCommerce checkout page, with cards, Apple Pay, Google Pay, Square gift cards and Cash App Pay ([payment settings](https://woocommerce.com/document/woocommerce-square/payment-settings/)). It works with both WooCommerce checkout layouts. Payments are charged right away by default. Returning customers can save a card.
+4. **Apple Pay and Google Pay** buttons can show on the product, cart and checkout pages. For Apple Pay, the plugin creates the domain verification file on the site itself when digital wallets are turned on. Google Pay shows when the customer's browser or phone has a saved payment method ([digital wallets](https://woocommerce.com/document/woocommerce-square/payment-settings/enabling-digital-wallets/)).
+5. **The order lands in Square.** The order sync setting is off by default and we turn it on. Online orders then show in the Square Dashboard with their pickup or shipping details and a Fulfillment button. When staff mark an order complete in Square, that status syncs back to the site, with a 15-minute default check ([order sync](https://woocommerce.com/document/woocommerce-square/sync-settings/sync-orders-between-woocommerce-and-square/)). WooCommerce's release note calls this syncing with Square POS ([Square 5.0 note](https://woocommerce.com/product-update/square-5-0-now-syncs-orders-made-in-woocommerce-to-square-pos/)).
+
+### What Trevor sets up in Square
+
+- Tidewell's own Square account and location, as in "What we need from Square to connect the site" above.
+- Every online item in Square's item library, assigned to Tidewell's location, each variation with its own unique SKU and a price.
+- Photos, descriptions and categories in Square, since Square is the source.
+- Stock tracking turned on for items sold in limited numbers, like coffee bags.
+- Pickup handled at the counter: who watches for online orders, and how customers are told the order is ready.
+
+### Gaps to test on staging
+
+- **Drink modifiers:** the plugin's docs don't mention Square modifiers (milk choices, extra shots, syrups). Until a test shows otherwise, we assume they don't sync. Simple choices can be set up as variations with their own SKUs, the same way grinds are for coffee bags. Many add-ons would make too many variations, so cafe drinks are a better fit for a later phase.
+- **What reaches Square:** the order sync page says orders arrive with pickup or shipping details, but the plugin's [FAQ](https://woocommerce.com/document/woocommerce-square/faq/) still says only the order number and total are sent. We test which is true, and whether online orders show on the counter's order screen, not just the Dashboard.
+- **No live push from the counter:** sales made at the Square counter don't come across as site orders, and refunds made in Square don't sync back. Stock still syncs.
+- **Tax:** the FAQ says the plugin doesn't support tax-inclusive pricing, so prices are entered before tax.
+
+### Other ways, and why they're not the plan
+
+- **Square Online ordering page:** Square can build an ordering site, with good pickup and delivery support, but Square's own help page says you add it to an existing website as a link to that page, not an embed ([Square help](https://squareup.com/help/us/en/article/6861-create-an-order-online-page-with-square-online-store)). Customers would leave the Tidewell site to order, which is what Trevor wants to avoid. It's the fastest fallback if drink ordering is needed before the site handles it.
+- **A custom checkout with Square's Web Payments SDK:** Square's developer kit puts its card form, Apple Pay and Google Pay right in our own pages ([Square online payment options](https://developer.squareup.com/docs/online-payment-options)), and could support drink modifiers fully. But we'd build and maintain the cart, menu, order creation and security ourselves, with a developer app and access tokens. Worth it only if WooCommerce can't handle the cafe menu.
+- **Square payment links:** Square-hosted pages, so customers leave the site to pay. Fine for one-off catering deposits, not for the menu.
 
 ## Shipping and pickup
 
@@ -218,7 +253,7 @@ Worth checking: the sample menu lists the whole bean coffees as Dreamy Dayz (Hon
 ### Phase 3: store and sync
 - Install WooCommerce and the Square plugin, set Square as the system of record, import the catalog, turn on stock sync and order sync.
 - Local pickup at Bodega as the main option, one flat shipping rate, tax settings, order and pickup emails. See "Shipping and pickup" above.
-- Test orders on the sandbox: card, Apple Pay, Google Pay, a refund, a counter sale that drops online stock.
+- Test orders on the sandbox: card, Apple Pay, Google Pay, a refund, a counter sale that drops online stock, a pickup order showing in Square, and whether a drink with options can be ordered.
 
 ### Phase 4: catering
 - Build the Flashquotes intake form and packages with payments off, embed it, connect Google Calendar and GA4.
