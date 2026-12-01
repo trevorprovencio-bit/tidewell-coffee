@@ -1,6 +1,6 @@
 # Tidewell Coffee website: development plan
 
-Draft for Trevor's review, Nov 25, 2026, updated Nov 28 (Square connection and shipping added) and Nov 30 (ordering and paying on the site). Nothing in here is built yet. Prices were read on the linked pages on Nov 25 and can change.
+Draft for Trevor's review, Nov 25, 2026, updated Nov 28 (Square connection and shipping added) and Nov 30 (ordering and paying on the site, compared with Owner.com). Nothing in here is built yet. Prices were read on the linked pages on Nov 25 and can change.
 
 ## The short version
 
@@ -124,6 +124,33 @@ Square's sign-in flow ([OAuth overview](https://developer.squareup.com/docs/oaut
 Trevor, Nov 30: "how to connect the Square the Square online menu to the website so people can actually order and pay all inside of the website?" Read on Square's and WooCommerce's own documentation on Nov 30.
 
 The answer is the same WooCommerce Square plugin. Customers browse, add to cart, check out and pay on the Tidewell site. Square holds the menu, takes the money and receives the order. Nobody is sent to a separate Square Online page.
+
+### The goal: an Owner.com-style experience on our own setup
+
+Trevor, Nov 30, on why online ordering came up: a friend showed him what [Owner.com](https://www.owner.com/online-ordering) does, "so i'm like all right well how like how can we achieve something very similar to them." The target is that feel: the menu comes from the POS, customers order and pay on Tidewell's own branded site, and orders land back at the counter.
+
+What Owner says it offers, from its own pages on Nov 30 (marketing claims, not tested): a branded website and mobile app, online ordering, pickup and delivery, smart upsells, loyalty and rewards, email, SMS and push marketing, automated SEO pages, catering orders, and an order tablet or printer at no extra fee. It [connects to Square](https://www.owner.com/pos-integrations) and says "Online orders go straight to your POS." [Pricing](https://www.owner.com/pricing) is $249 a month plus a 5% restaurant fee per order, or $499 a month flat, and on both plans guests pay a 5% order support fee. No long-term contract.
+
+How our WooCommerce + Square setup compares:
+
+| Owner feature | Our setup | How |
+|---|---|---|
+| Menu synced from the POS | Covered | Square is the system of record; edits in Square pull into the site at the next sync check. |
+| Turning an item off ("86") | Partly | Setting stock to zero in Square marks it sold out at the next sync check, not instantly. |
+| Order and pay on our own site | Covered | Square checkout on the site's own checkout page, with Apple Pay and Google Pay. |
+| Orders back at the counter | Partly | Orders land in the Square Dashboard with pickup details; whether they show on the counter's order screen is still to test. |
+| Pickup | Covered | Local pickup is built into WooCommerce and is our main option. |
+| Delivery | Partly | A local delivery zone by ZIP code is built in, but there's no driver dispatch; we'd deliver ourselves. |
+| Branded website | Covered | Our own design, ported from the current site. |
+| Drink options (modifiers) | Gap for now | Not documented in the Square plugin; see the gap below. |
+| Upsells | Partly, to confirm | WooCommerce products can suggest related items; we check what fits on staging. Nothing as smart as Owner's claims. |
+| Loyalty and rewards | Gap | Needs an extra plugin or Square's own loyalty product; neither checked or priced. |
+| Email, SMS and push marketing | Gap | Needs a separate tool; an email signup is already in the suggestions below. |
+| Branded mobile app | Gap | Not in this plan. The site works on phones, but there's no app. |
+| Automated SEO pages | Partly | WordPress handles SEO well, but the pages are written by us, not generated. |
+| Catering orders | Covered differently | Flashquotes for quotes, Square invoices for payment. |
+
+The tradeoff: Owner bundles all of this for a monthly fee plus per-order fees, while ours costs hosting plus Square's processing fees, keeps the site and data fully ours, and covers the core ordering loop. Loyalty, marketing and an app are the honest gaps, and each would be its own add-on later.
 
 ### How it fits together
 
