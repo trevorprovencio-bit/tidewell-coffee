@@ -387,3 +387,17 @@ form.fq select, form.cform select { appearance: none; -webkit-appearance: none; 
 .sq-sec + .sq-sec { margin-top: 40px; }
 .lp-cols li.out { opacity: 0.56; }
 .sq-stamp { margin-top: 40px; font-size: 14px; line-height: 20px; opacity: 0.76; }
+
+/* Page transitions: moving between pages, the old page fades back and the new one rises in, while the
+   ticker and nav hold still. Browsers without cross page view transitions just load the page as before. */
+@view-transition { navigation: auto; }
+.ticker { view-transition-name: site-ticker; }
+header.nav { view-transition-name: site-nav; }
+::view-transition-group(site-ticker), ::view-transition-group(site-nav) { animation: none; z-index: 2; }
+::view-transition-old(site-ticker), ::view-transition-old(site-nav) { display: none; }
+::view-transition-new(site-ticker), ::view-transition-new(site-nav) { animation: none; }
+@keyframes page-out { to { opacity: 0; translate: 0 -8px; } }
+@keyframes page-in { from { opacity: 0; translate: 0 16px; } }
+::view-transition-old(root) { animation: page-out 200ms cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: page-in 500ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
