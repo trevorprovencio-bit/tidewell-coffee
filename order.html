@@ -219,7 +219,7 @@
   }
   function paintHours() {
     const s = slots();
-    if (!API) { el('status').textContent = 'Online payment opens soon'; el('status').classList.add('shut'); }
+    if (!API) { el('status').textContent = 'Online ordering opens soon'; el('status').classList.add('shut'); }
     else el('status').textContent = s.out.length ? (s.open ? `Open now, until ${clock(s.close)}` : `Taking orders for today`) : `Closed for today. Ordering opens ${s.next}`;
     if (API) el('status').classList.toggle('shut', !s.out.length);
     const keep = el('pickup').value;
@@ -302,9 +302,9 @@
   function gate() {
     const s = slots();
     go.disabled = !order.length || !s.out.length || !API;
-    if (!API) say('Online payment opens soon. For now, order at the counter inside Bodega Market.');
+    if (!API) say('Online ordering opens soon. For now, order at the counter inside Bodega Market.');
     else if (!s.out.length) say(`Closed for today. Ordering opens ${s.next}.`);
-    else if (msg.textContent.startsWith('Closed') || msg.textContent.startsWith('Online payment')) say('');
+    else if (msg.textContent.startsWith('Closed') || msg.textContent.startsWith('Online ordering')) say('');
   }
   const check = () => {
     const name = form.elements.name, phone = form.elements.phone;
