@@ -26,7 +26,7 @@ const TICKER = ['Small batch coffee roasted in San Diego, CA', 'Good coffee. Goo
 // Off the homepage, section links point back at it
 const PAGE = location.pathname.split('/').pop();
 const HOME = PAGE === '' || PAGE === 'index.html' ? '' : 'index.html';
-const LINKS = [['Shop coffee', HOME + '#shop'], ['Cafe menu', 'menu.html'], ['Catering', 'catering.html'], ['Visit', 'visit.html'], ['Our story', HOME + '#story'], ['Contact', 'visit.html#contact']];
+const LINKS = [['Order ahead', 'order.html'], ['Shop coffee', HOME + '#shop'], ['Cafe menu', 'menu.html'], ['Visit', 'visit.html'], ['Our story', HOME + '#story'], ['Contact', 'visit.html#contact']];
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const money = n => '$' + n.toFixed(2);
@@ -77,7 +77,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <span class="art logo" role="img" aria-label="Tidewell Coffee Co."></span>
     <div class="foot-grid">
       <div><h4>Shop</h4>${COFFEES.map(c => `<a href="product.html?c=${c.id}">${c.name}</a>`).join('')}</div>
-      <div><h4>Cafe</h4><a href="menu.html">Menu</a><a href="catering.html">Catering</a><a href="${HOME}#story">Our story</a></div>
+      <div><h4>Cafe</h4><a href="order.html">Order ahead</a><a href="menu.html">Menu</a><a href="catering.html">Catering</a><a href="${HOME}#story">Our story</a></div>
       <div><h4>Find us</h4>${LOCATIONS.map(l => `<a href="${l.page}">${l.name}</a>`).join('')}<a href="visit.html#contact">Contact</a></div>
       <div><h4>Notes from the roaster</h4><p>New roasts and cafe news, sent now and then.</p>
         <label class="news-label" for="news-email">Email address</label>

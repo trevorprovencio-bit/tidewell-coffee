@@ -382,3 +382,8 @@ form.fq select, form.cform select { appearance: none; -webkit-appearance: none; 
   .loc h3 { font-size: 48px; line-height: 1; }
   .loc-links { margin-top: 8px; }
 }
+
+/* Oceanside board built from the Square catalog: sections stack inside a column, sold out items dim */
+.sq-sec + .sq-sec { margin-top: 40px; }
+.lp-cols li.out { opacity: 0.56; }
+.sq-stamp { margin-top: 40px; font-size: 14px; line-height: 20px; opacity: 0.76; }

@@ -1,0 +1,39 @@
+# Keeps the Oceanside menu board in step with the Bodega Market Square catalog.
+# Needs one repository secret, SQUARE_ACCESS_TOKEN: a Square access token with read access to items.
+# Until that secret exists the job does nothing.
+name: Sync menu from Square
+on:
+  schedule:
+    - cron: "17 13 * * *"   # once a day, about 5 or 6am Pacific, before the market opens
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: square-menu
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
+    steps:
+      - name: Stop if the Square token is not set
+        id: gate
+        run: |
+          if [ -z "$SQUARE_ACCESS_TOKEN" ]; then echo "No SQUARE_ACCESS_TOKEN secret yet, skipping."; echo "ready=no" >> "$GITHUB_OUTPUT"; else echo "ready=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.ready == 'yes'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.ready == 'yes'
+        with:
+          node-version: 22
+      - name: Pull the catalog and rebuild the board
+        if: steps.gate.outputs.ready == 'yes'
+        run: node tools/square-menu-sync.mjs
+      - name: Commit the menu if it changed
+        if: steps.gate.outputs.ready == 'yes'
+        run: |
+          if git diff --quiet; then echo "Menu unchanged."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/square-menu.json oceanside.html
+          git commit -m "Update the Oceanside menu from Square"
+          git push

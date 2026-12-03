@@ -1,0 +1,1047 @@
+{
+  "source": "Square catalog, Bodega Market",
+  "synced": "2026-12-03T03:58:52.387Z",
+  "location": {
+    "id": "L656D8NSXKJR5",
+    "name": "Bodega Market",
+    "timezone": "America/Los_Angeles",
+    "hours": [
+      null,
+      [
+        420,
+        1020
+      ],
+      [
+        420,
+        1020
+      ],
+      [
+        420,
+        1020
+      ],
+      [
+        420,
+        1020
+      ],
+      [
+        420,
+        1020
+      ],
+      [
+        420,
+        1020
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "name": "Juice",
+      "heading": "Cold pressed juice",
+      "items": [
+        {
+          "id": "7AKEYOKX46GRLJEBNM45UBBX",
+          "name": "Hydration Blend",
+          "note": "Pineapple, agave, blue spirulina, coconut water, salt",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "I4U72ZW52FZSCA5EH6SXFAHY",
+              "name": "Regular",
+              "amount": 999,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": []
+        },
+        {
+          "id": "M4PJDR6DVLYEDX73QBVJ34RJ",
+          "name": "Green #1",
+          "note": "Celery, dino kale, parsley, romaine, green apple, lemon, spinich",
+          "soldOut": true,
+          "variations": [
+            {
+              "id": "3UQR6VSRSYANZDIZDKVTPUUH",
+              "name": "Regular",
+              "amount": 1099,
+              "soldOut": true
+            }
+          ],
+          "modifierLists": []
+        },
+        {
+          "id": "ZFKBPVAKHKFDKR57YIW5VM2M",
+          "name": "Sweet Green",
+          "note": "Pineapple",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "ATD7RY4BSMQGALCMZNAQI5ZG",
+              "name": "Regular",
+              "amount": 999,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": []
+        },
+        {
+          "id": "4V55RDCOLUKPKV6D5ONLYJT2",
+          "name": "Beet",
+          "note": "Beets, carrots, green apple, ginger, turmeric",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "XIVSBKXARL3TAXTU6EKTLKLV",
+              "name": "Regular",
+              "amount": 1299,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": []
+        },
+        {
+          "id": "RSJ3MMCSFWUN6QNSPOWNDBT4",
+          "name": "Black Cherry Kiwi Green Apple Lemon",
+          "note": "Black cherry, kiwi, green, apple and lemon",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "3V62YJW2DSELIPCDNCI55JUI",
+              "name": "Regular",
+              "amount": 1099,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": []
+        },
+        {
+          "id": "DSEX4SW5KVSW7N33XCL2K3KX",
+          "name": "Carrot Juice",
+          "note": "Carrot, fuji, green apple, ginger and lime",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "L67FQLXZOU6QUYB46ALJ5MLU",
+              "name": "Regular",
+              "amount": 999,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": []
+        },
+        {
+          "id": "H26LN7W2B4PHLO53DB3FLBJV",
+          "name": "Ginger Turmeric Pineapple Shot",
+          "note": "",
+          "soldOut": true,
+          "variations": [
+            {
+              "id": "VJ555ERS6XR3CTTX7GJLWW6X",
+              "name": "Regular",
+              "amount": 350,
+              "soldOut": true
+            }
+          ],
+          "modifierLists": []
+        },
+        {
+          "id": "FUPG24GRLFSM2NQFOAJ4ZRUQ",
+          "name": "Hibiscus Blend",
+          "note": "Hibiscus, fuji, green apple, carrot, ginger and lime",
+          "soldOut": true,
+          "variations": [
+            {
+              "id": "7YI3ESX3YMPVCSTUZKB4XDKW",
+              "name": "Regular",
+              "amount": 999,
+              "soldOut": true
+            }
+          ],
+          "modifierLists": []
+        },
+        {
+          "id": "ZKA3GOZIKGDKHWDX43EIGJUQ",
+          "name": "Morning Dew",
+          "note": "Honeydew, kiwi, ginger and lime",
+          "soldOut": true,
+          "variations": [
+            {
+              "id": "7DMESIR7FEZLM2ESP452IVJL",
+              "name": "Regular",
+              "amount": 1199,
+              "soldOut": true
+            }
+          ],
+          "modifierLists": []
+        },
+        {
+          "id": "UY6K5M3LOF7NHX3NBFW6MRBH",
+          "name": "Mystery Flavor",
+          "note": "",
+          "soldOut": true,
+          "variations": [
+            {
+              "id": "PGJKGBFM7TV76BZO46KPAOHL",
+              "name": "Regular",
+              "amount": 999,
+              "soldOut": true
+            }
+          ],
+          "modifierLists": []
+        },
+        {
+          "id": "5MKFT7I73N37CXEIYTZZCBAZ",
+          "name": "Strawberry Lemonade",
+          "note": "Fuji, green apple, ginger, lemon, cucumber, strawberries and mint",
+          "soldOut": true,
+          "variations": [
+            {
+              "id": "UYPPHSA5AH24WW5TNDQ36CWI",
+              "name": "Regular",
+              "amount": 999,
+              "soldOut": true
+            }
+          ],
+          "modifierLists": []
+        }
+      ]
+    },
+    {
+      "name": "Espresso",
+      "heading": "Coffee and tea",
+      "items": [
+        {
+          "id": "DPK4I5X3WQF4DFD7V5FC6DCB",
+          "name": "Espresso",
+          "note": "",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "B6CFCRXY5DNNGRV7MRFHF6ON",
+              "name": "Regular",
+              "amount": 400,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": []
+        },
+        {
+          "id": "MFOHJPOK5VESQLPTXU2ZNHN4",
+          "name": "Butter Croissant",
+          "note": "",
+          "soldOut": true,
+          "variations": [
+            {
+              "id": "DHQWB7PHSU73SS4XY2UKE4RV",
+              "name": "Regular",
+              "amount": 500,
+              "soldOut": true
+            }
+          ],
+          "modifierLists": []
+        },
+        {
+          "id": "YK34S3M2A5G3CZDRNAH4AHTD",
+          "name": "Matcha",
+          "note": "We use rockys matcha",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "YV2TUN36BHVSSVO23SBVFZZW",
+              "name": "12 oz",
+              "amount": 650,
+              "soldOut": false
+            },
+            {
+              "id": "SLRYPVM4HZYHXYLZRBY4QIR2",
+              "name": "16 oz",
+              "amount": 750,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": [
+            {
+              "id": "CT2UC4VUM7VWM3A6JZVQH5WW",
+              "name": "Hot or Iced",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RAPEI2ZIGY442DP5VVGN6KRO",
+                  "name": "Hot",
+                  "amount": 0
+                },
+                {
+                  "id": "KRTXT3NOMSDLLIWQXRXXRSHK",
+                  "name": "Iced",
+                  "amount": 0
+                }
+              ]
+            },
+            {
+              "id": "ALMYKHWGBM67OMZ3CMWZVH2B",
+              "name": "Syrup",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RDUFMO6IHF3GGXGDWSR7M2BX",
+                  "name": "Strawberry",
+                  "amount": 50
+                },
+                {
+                  "id": "7CTDT64F5MFXXZEIXPD4JKEU",
+                  "name": "Vanilla",
+                  "amount": 50
+                },
+                {
+                  "id": "WKP5L5IJ24FCWGJ6SABM6QOR",
+                  "name": "Earl grey",
+                  "amount": 50
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "UYSQDZZZLGEV4Q7WNQ7KD6DI",
+          "name": "House Coffee",
+          "note": "",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "NPZLSGLGEEQ5EL6AS4GNGBYJ",
+              "name": "12 oz",
+              "amount": 250,
+              "soldOut": false
+            },
+            {
+              "id": "QT4KNLKOB4Y4BXVWNEIZJFQG",
+              "name": "16 oz",
+              "amount": 350,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": []
+        },
+        {
+          "id": "X2K2KO2MHMCWIX5EFLHKLVJP",
+          "name": "Americano",
+          "note": "",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "VLFEHCCQY7EGTOQPACMQ4JPF",
+              "name": "12 oz",
+              "amount": 450,
+              "soldOut": false
+            },
+            {
+              "id": "GINDH46Y5V4Y2PPRNV56PXFX",
+              "name": "16 oz",
+              "amount": 500,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": [
+            {
+              "id": "VKAQE7ZRUPF2MG3DA6OAHYEQ",
+              "name": "Milk Type",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "SDL5QPNPCEROAHPKXQ77XNEP",
+                  "name": "Whole",
+                  "amount": 0
+                },
+                {
+                  "id": "UDBVGAW2ANDXMDEJPZ5FELFS",
+                  "name": "Almond",
+                  "amount": 50
+                },
+                {
+                  "id": "E7BB3QYXYXHO3236TQKYHIC4",
+                  "name": "Oat",
+                  "amount": 50
+                },
+                {
+                  "id": "OARYV7VVFQLWQXED3ZFRJWOD",
+                  "name": "Half and Half",
+                  "amount": 50
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "QL7AFRKBMWKRGHXCK6MWPZCX",
+          "name": "Latte",
+          "note": "",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "CLAQQSXD77TX3TMSPWAJNM36",
+              "name": "12 oz",
+              "amount": 550,
+              "soldOut": false
+            },
+            {
+              "id": "PFRKJOFAIDEZHM76SXCVIR5N",
+              "name": "16 oz",
+              "amount": 600,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": [
+            {
+              "id": "CT2UC4VUM7VWM3A6JZVQH5WW",
+              "name": "Hot or Iced",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RAPEI2ZIGY442DP5VVGN6KRO",
+                  "name": "Hot",
+                  "amount": 0
+                },
+                {
+                  "id": "KRTXT3NOMSDLLIWQXRXXRSHK",
+                  "name": "Iced",
+                  "amount": 0
+                }
+              ]
+            },
+            {
+              "id": "ALMYKHWGBM67OMZ3CMWZVH2B",
+              "name": "Syrup",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RDUFMO6IHF3GGXGDWSR7M2BX",
+                  "name": "Strawberry",
+                  "amount": 50
+                },
+                {
+                  "id": "7CTDT64F5MFXXZEIXPD4JKEU",
+                  "name": "Vanilla",
+                  "amount": 50
+                },
+                {
+                  "id": "WKP5L5IJ24FCWGJ6SABM6QOR",
+                  "name": "Earl grey",
+                  "amount": 50
+                }
+              ]
+            },
+            {
+              "id": "VKAQE7ZRUPF2MG3DA6OAHYEQ",
+              "name": "Milk Type",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "SDL5QPNPCEROAHPKXQ77XNEP",
+                  "name": "Whole",
+                  "amount": 0
+                },
+                {
+                  "id": "UDBVGAW2ANDXMDEJPZ5FELFS",
+                  "name": "Almond",
+                  "amount": 50
+                },
+                {
+                  "id": "E7BB3QYXYXHO3236TQKYHIC4",
+                  "name": "Oat",
+                  "amount": 50
+                },
+                {
+                  "id": "OARYV7VVFQLWQXED3ZFRJWOD",
+                  "name": "Half and Half",
+                  "amount": 50
+                }
+              ]
+            },
+            {
+              "id": "JIV56GUMZVC62ZGSGGR35KSG",
+              "name": "Cold Foam",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "N6IXLV6SE5S7XROOP74FFDNR",
+                  "name": "Vanilla",
+                  "amount": 100
+                },
+                {
+                  "id": "WIPPL4O6LWISZTTGVXJOI7FD",
+                  "name": "Strawberry",
+                  "amount": 100
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RCENPJT3QE7AKS63TKOUAUUF",
+          "name": "Cortado",
+          "note": "8 oz",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "FX3C4UE2RQ4FN32TG2HLO3UE",
+              "name": "Regular",
+              "amount": 450,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": [
+            {
+              "id": "CT2UC4VUM7VWM3A6JZVQH5WW",
+              "name": "Hot or Iced",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RAPEI2ZIGY442DP5VVGN6KRO",
+                  "name": "Hot",
+                  "amount": 0
+                },
+                {
+                  "id": "KRTXT3NOMSDLLIWQXRXXRSHK",
+                  "name": "Iced",
+                  "amount": 0
+                }
+              ]
+            },
+            {
+              "id": "ALMYKHWGBM67OMZ3CMWZVH2B",
+              "name": "Syrup",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RDUFMO6IHF3GGXGDWSR7M2BX",
+                  "name": "Strawberry",
+                  "amount": 50
+                },
+                {
+                  "id": "7CTDT64F5MFXXZEIXPD4JKEU",
+                  "name": "Vanilla",
+                  "amount": 50
+                },
+                {
+                  "id": "WKP5L5IJ24FCWGJ6SABM6QOR",
+                  "name": "Earl grey",
+                  "amount": 50
+                }
+              ]
+            },
+            {
+              "id": "VKAQE7ZRUPF2MG3DA6OAHYEQ",
+              "name": "Milk Type",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "SDL5QPNPCEROAHPKXQ77XNEP",
+                  "name": "Whole",
+                  "amount": 0
+                },
+                {
+                  "id": "UDBVGAW2ANDXMDEJPZ5FELFS",
+                  "name": "Almond",
+                  "amount": 50
+                },
+                {
+                  "id": "E7BB3QYXYXHO3236TQKYHIC4",
+                  "name": "Oat",
+                  "amount": 50
+                },
+                {
+                  "id": "OARYV7VVFQLWQXED3ZFRJWOD",
+                  "name": "Half and Half",
+                  "amount": 50
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "O6UJE4QNLWTHKW4NHCEN5XGC",
+          "name": "Cappuccino",
+          "note": "8 oz",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "LQZPTX256ZMLG6TEO7QSPQ2R",
+              "name": "Regular",
+              "amount": 500,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": [
+            {
+              "id": "CT2UC4VUM7VWM3A6JZVQH5WW",
+              "name": "Hot or Iced",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RAPEI2ZIGY442DP5VVGN6KRO",
+                  "name": "Hot",
+                  "amount": 0
+                },
+                {
+                  "id": "KRTXT3NOMSDLLIWQXRXXRSHK",
+                  "name": "Iced",
+                  "amount": 0
+                }
+              ]
+            },
+            {
+              "id": "ALMYKHWGBM67OMZ3CMWZVH2B",
+              "name": "Syrup",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RDUFMO6IHF3GGXGDWSR7M2BX",
+                  "name": "Strawberry",
+                  "amount": 50
+                },
+                {
+                  "id": "7CTDT64F5MFXXZEIXPD4JKEU",
+                  "name": "Vanilla",
+                  "amount": 50
+                },
+                {
+                  "id": "WKP5L5IJ24FCWGJ6SABM6QOR",
+                  "name": "Earl grey",
+                  "amount": 50
+                }
+              ]
+            },
+            {
+              "id": "VKAQE7ZRUPF2MG3DA6OAHYEQ",
+              "name": "Milk Type",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "SDL5QPNPCEROAHPKXQ77XNEP",
+                  "name": "Whole",
+                  "amount": 0
+                },
+                {
+                  "id": "UDBVGAW2ANDXMDEJPZ5FELFS",
+                  "name": "Almond",
+                  "amount": 50
+                },
+                {
+                  "id": "E7BB3QYXYXHO3236TQKYHIC4",
+                  "name": "Oat",
+                  "amount": 50
+                },
+                {
+                  "id": "OARYV7VVFQLWQXED3ZFRJWOD",
+                  "name": "Half and Half",
+                  "amount": 50
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "T5L2AKRN3YCACDFYH5I5J3L4",
+          "name": "Flat White",
+          "note": "8 oz",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "APJOJHN5ONCD6CABTV43M7TD",
+              "name": "Regular",
+              "amount": 500,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": [
+            {
+              "id": "CT2UC4VUM7VWM3A6JZVQH5WW",
+              "name": "Hot or Iced",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RAPEI2ZIGY442DP5VVGN6KRO",
+                  "name": "Hot",
+                  "amount": 0
+                },
+                {
+                  "id": "KRTXT3NOMSDLLIWQXRXXRSHK",
+                  "name": "Iced",
+                  "amount": 0
+                }
+              ]
+            },
+            {
+              "id": "ALMYKHWGBM67OMZ3CMWZVH2B",
+              "name": "Syrup",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RDUFMO6IHF3GGXGDWSR7M2BX",
+                  "name": "Strawberry",
+                  "amount": 50
+                },
+                {
+                  "id": "7CTDT64F5MFXXZEIXPD4JKEU",
+                  "name": "Vanilla",
+                  "amount": 50
+                },
+                {
+                  "id": "WKP5L5IJ24FCWGJ6SABM6QOR",
+                  "name": "Earl grey",
+                  "amount": 50
+                }
+              ]
+            },
+            {
+              "id": "VKAQE7ZRUPF2MG3DA6OAHYEQ",
+              "name": "Milk Type",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "SDL5QPNPCEROAHPKXQ77XNEP",
+                  "name": "Whole",
+                  "amount": 0
+                },
+                {
+                  "id": "UDBVGAW2ANDXMDEJPZ5FELFS",
+                  "name": "Almond",
+                  "amount": 50
+                },
+                {
+                  "id": "E7BB3QYXYXHO3236TQKYHIC4",
+                  "name": "Oat",
+                  "amount": 50
+                },
+                {
+                  "id": "OARYV7VVFQLWQXED3ZFRJWOD",
+                  "name": "Half and Half",
+                  "amount": 50
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "IJTBP3MCPBSJYCESPXL3YC45",
+          "name": "Chat Latte",
+          "note": "",
+          "soldOut": false,
+          "variations": [
+            {
+              "id": "ERTHTD4WIO7IGRVOY4E2M6V7",
+              "name": "12 oz",
+              "amount": 500,
+              "soldOut": false
+            },
+            {
+              "id": "7HWEIXS7C3FNVTE66OURLYR4",
+              "name": "16 oz",
+              "amount": 550,
+              "soldOut": false
+            }
+          ],
+          "modifierLists": [
+            {
+              "id": "CT2UC4VUM7VWM3A6JZVQH5WW",
+              "name": "Hot or Iced",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RAPEI2ZIGY442DP5VVGN6KRO",
+                  "name": "Hot",
+                  "amount": 0
+                },
+                {
+                  "id": "KRTXT3NOMSDLLIWQXRXXRSHK",
+                  "name": "Iced",
+                  "amount": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sandwich",
+      "heading": "Sandwiches",
+      "items": [
+        {
+          "id": "N5ADJNNAWIG5SWG37O6J2VPU",
+          "name": "Turkey Pesto Sandwhich",
+          "note": "Turkey, arugula, pesto, olive oil, salt, provalone",
+          "soldOut": true,
+          "variations": [
+            {
+              "id": "KVNQVKLL6IP7IYQG67UEGAQ4",
+              "name": "Regular",
+              "amount": 1250,
+              "soldOut": true
+            }
+          ],
+          "modifierLists": [
+            {
+              "id": "KW74Z6V2P6YHNHRRH3JDU3MZ",
+              "name": "Turkey Pesto Sando Toppings",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RXRSQYBOY5E4GBBJF3Q2XO73",
+                  "name": "No Arugula",
+                  "amount": 0
+                },
+                {
+                  "id": "7TLX5AIKH66DOI4MVQMMOU5R",
+                  "name": "No Pesto",
+                  "amount": 0
+                },
+                {
+                  "id": "J4HY3PYKXEVDTVFGODS7IVPG",
+                  "name": "Extra Pesto",
+                  "amount": 50
+                },
+                {
+                  "id": "KWBTGSRW7MBQKDRP5FOX4QQT",
+                  "name": "No Olive Oil",
+                  "amount": 0
+                },
+                {
+                  "id": "QXC4IREQZY5U2ODBIPNX2HPP",
+                  "name": "No Provolone",
+                  "amount": 0
+                },
+                {
+                  "id": "IOXSECPA3Y4COIN72T44PXO5",
+                  "name": "Sub Mozzarella",
+                  "amount": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q2FY6OU36YWVQTFW2RAKJG3D",
+          "name": "Italian Sandwhich",
+          "note": "Prosciutto, salami, ham, arugula, mozzarella, graza olive oil, ayoh dijonayo, peppadew peppers",
+          "soldOut": true,
+          "variations": [
+            {
+              "id": "FWF4XQTZH3J5J2D3MV6LIRF4",
+              "name": "Regular",
+              "amount": 1300,
+              "soldOut": true
+            }
+          ],
+          "modifierLists": [
+            {
+              "id": "KW74Z6V2P6YHNHRRH3JDU3MZ",
+              "name": "Turkey Pesto Sando Toppings",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RXRSQYBOY5E4GBBJF3Q2XO73",
+                  "name": "No Arugula",
+                  "amount": 0
+                },
+                {
+                  "id": "7TLX5AIKH66DOI4MVQMMOU5R",
+                  "name": "No Pesto",
+                  "amount": 0
+                },
+                {
+                  "id": "J4HY3PYKXEVDTVFGODS7IVPG",
+                  "name": "Extra Pesto",
+                  "amount": 50
+                },
+                {
+                  "id": "KWBTGSRW7MBQKDRP5FOX4QQT",
+                  "name": "No Olive Oil",
+                  "amount": 0
+                },
+                {
+                  "id": "QXC4IREQZY5U2ODBIPNX2HPP",
+                  "name": "No Provolone",
+                  "amount": 0
+                },
+                {
+                  "id": "IOXSECPA3Y4COIN72T44PXO5",
+                  "name": "Sub Mozzarella",
+                  "amount": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NWXOPOBNQJPEUXVEED5KYGL7",
+          "name": "Caprese Sandwich",
+          "note": "Mozzarella, tomatoes, basil, balsamic glaze, olive oil",
+          "soldOut": true,
+          "variations": [
+            {
+              "id": "ZAVBNHHOAGCXLXVOQVN6G7OD",
+              "name": "Regular",
+              "amount": 1100,
+              "soldOut": true
+            }
+          ],
+          "modifierLists": [
+            {
+              "id": "KW74Z6V2P6YHNHRRH3JDU3MZ",
+              "name": "Turkey Pesto Sando Toppings",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RXRSQYBOY5E4GBBJF3Q2XO73",
+                  "name": "No Arugula",
+                  "amount": 0
+                },
+                {
+                  "id": "7TLX5AIKH66DOI4MVQMMOU5R",
+                  "name": "No Pesto",
+                  "amount": 0
+                },
+                {
+                  "id": "J4HY3PYKXEVDTVFGODS7IVPG",
+                  "name": "Extra Pesto",
+                  "amount": 50
+                },
+                {
+                  "id": "KWBTGSRW7MBQKDRP5FOX4QQT",
+                  "name": "No Olive Oil",
+                  "amount": 0
+                },
+                {
+                  "id": "QXC4IREQZY5U2ODBIPNX2HPP",
+                  "name": "No Provolone",
+                  "amount": 0
+                },
+                {
+                  "id": "IOXSECPA3Y4COIN72T44PXO5",
+                  "name": "Sub Mozzarella",
+                  "amount": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R37QAP5GJIHRCZKSKWBB5M2F",
+          "name": "Ham and Chees Croissant",
+          "note": "Delicate, flaky croissant filled with savory ham and melted cheese, offering a perfect balance of textures and flavors.",
+          "soldOut": true,
+          "variations": [
+            {
+              "id": "C3JBJ2HJ57KKQALAMQ4LEBA2",
+              "name": "Regular",
+              "amount": 750,
+              "soldOut": true
+            }
+          ],
+          "modifierLists": [
+            {
+              "id": "KW74Z6V2P6YHNHRRH3JDU3MZ",
+              "name": "Turkey Pesto Sando Toppings",
+              "min": 0,
+              "max": 1,
+              "options": [
+                {
+                  "id": "RXRSQYBOY5E4GBBJF3Q2XO73",
+                  "name": "No Arugula",
+                  "amount": 0
+                },
+                {
+                  "id": "7TLX5AIKH66DOI4MVQMMOU5R",
+                  "name": "No Pesto",
+                  "amount": 0
+                },
+                {
+                  "id": "J4HY3PYKXEVDTVFGODS7IVPG",
+                  "name": "Extra Pesto",
+                  "amount": 50
+                },
+                {
+                  "id": "KWBTGSRW7MBQKDRP5FOX4QQT",
+                  "name": "No Olive Oil",
+                  "amount": 0
+                },
+                {
+                  "id": "QXC4IREQZY5U2ODBIPNX2HPP",
+                  "name": "No Provolone",
+                  "amount": 0
+                },
+                {
+                  "id": "IOXSECPA3Y4COIN72T44PXO5",
+                  "name": "Sub Mozzarella",
+                  "amount": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bakery",
+      "heading": "Bakery",
+      "items": [
+        {
+          "id": "QSHBSFD5Q7EBS4PIMLNI3L3W",
+          "name": "Protein Cupcake",
+          "note": "",
+          "soldOut": true,
+          "variations": [
+            {
+              "id": "6Q3377GLHZGTJEPQGTLSOOVD",
+              "name": "Regular",
+              "amount": 500,
+              "soldOut": true
+            }
+          ],
+          "modifierLists": []
+        }
+      ]
+    },
+    {
+      "name": "Grab & Go",
+      "heading": "Grab and go",
+      "items": [
+        {
+          "id": "7PDLSDLWIFMR75DZ6XWEWTRP",
+          "name": "Socal Vegan Meal",
+          "note": "",
+          "soldOut": true,
+          "variations": [
+            {
+              "id": "KBRIIR3GTW7WJA5JRDKKFZQZ",
+              "name": "Regular",
+              "amount": 1699,
+              "soldOut": true
+            }
+          ],
+          "modifierLists": []
+        }
+      ]
+    }
+  ]
+}

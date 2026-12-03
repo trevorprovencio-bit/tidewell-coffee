@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order ahead | Tidewell Coffee Co.</title>
+<meta name="description" content="Order Tidewell coffee, cold pressed juice and sandwiches ahead and pick them up at Bodega Market in Oceanside.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tidewell Coffee Co.">
+<meta property="og:title" content="Order ahead | Tidewell Coffee Co.">
+<meta property="og:description" content="Order Tidewell coffee, cold pressed juice and sandwiches ahead and pick them up at Bodega Market in Oceanside.">
+<meta property="og:image" content="https://trevorprovencio-bit.github.io/tidewell-coffee/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2334506E%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23F6EBD9%27/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="base.css?v=34">
+<style>
+  /* Order ahead: the Square menu on the left, the order and pickup details on the right.
+     Payment happens on Square's own checkout page, so no card details touch this site. */
+  footer { --foot-bg: var(--navy); }
+  .oh { padding: 56px 0 32px; }
+  .oh h1 { font-size: 60px; line-height: 1; letter-spacing: -0.02em; }
+  .oh .lead { margin-top: 12px; max-width: 680px; font-size: 20px; line-height: 28px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 8px 12px; border-radius: var(--r-pill); box-shadow: var(--outline-ink); font-size: 14px; line-height: 20px; font-weight: 600; }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--olive); }
+  .status.shut::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+  .ord { padding: 0 0 96px; }
+  .ord .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: start; }
+  .jump { position: sticky; top: 72px; z-index: 5; display: flex; gap: 8px; overflow-x: auto; padding: 12px 0; margin-bottom: 8px; background: var(--bg); scrollbar-width: none; }
+  .jump a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: var(--r-pill); box-shadow: var(--hairline); background: var(--paper); font-size: 14px; line-height: 20px; font-weight: 600; }
+  .sec { scroll-margin-top: 152px; padding-top: 24px; }
+  .sec h2 { font-size: 30px; line-height: 36px; letter-spacing: -0.02em; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
+  .items { list-style: none; padding: 0; margin: 0; }
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; width: 100%; padding: 16px 0; border: 0; border-bottom: 1.5px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .item b { display: block; font-size: 18px; line-height: 28px; font-weight: 600; }
+  .item small { display: block; font-size: 14px; line-height: 20px; color: var(--muted); max-width: 520px; }
+  .item .price { margin-top: 4px; font-size: 16px; line-height: 24px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .item .add { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--cream); font-size: 20px; transition: transform 300ms var(--ease), background-color 300ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .item:hover .add { transform: scale(1.08); } }
+  .item:active .add { transform: scale(0.94); }
+  .item.added .add { background: var(--olive-deep); }
+  .item[disabled] { cursor: default; } .item[disabled] b, .item[disabled] small, .item[disabled] .price { opacity: 0.56; }
+  .item .gone { font-size: 14px; line-height: 20px; font-weight: 600; padding: 8px 12px; border-radius: var(--r-pill); box-shadow: var(--hairline); }
+
+  .cart { position: sticky; top: 88px; background: var(--paper); border-radius: var(--r-xl); box-shadow: var(--outline-ink); padding: 24px; scroll-margin-top: 96px; }
+  .cart h2 { font-size: 24px; line-height: 32px; }
+  .cart-empty { margin-top: 12px; color: var(--muted); }
+  .lines { list-style: none; padding: 0; margin: 16px 0 0; }
+  .lines li { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; padding: 12px 0; border-top: 1.5px solid var(--line); }
+  .lines b { font-weight: 600; } .lines small { display: block; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .lines .amt { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .oq { display: inline-flex; align-items: center; gap: 4px; }
+  .oq button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 18px; cursor: pointer; }
+  .oq button:active { transform: scale(0.94); }
+  .oq span { min-width: 24px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sum { display: flex; justify-content: space-between; padding: 16px 0 4px; border-top: 1.5px solid var(--ink); font-size: 18px; line-height: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .fine { font-size: 14px; line-height: 20px; color: var(--muted); }
+  .pick { display: grid; gap: 12px; margin-top: 20px; }
+  .pick label { display: grid; gap: 4px; font-size: 14px; line-height: 20px; font-weight: 600; }
+  .pick input, .pick select, .pick textarea { font: inherit; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--ink); background: #fff; border: 1.5px solid var(--ink); border-radius: var(--r-md); padding: 12px; width: 100%; min-height: 48px; }
+  .pick select { appearance: none; -webkit-appearance: none; padding-right: 48px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231B1815' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 16px 16px; }
+  .pick input:focus-visible, .pick select:focus-visible, .pick textarea:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .pick .err { font-weight: 500; color: #9B2C1F; min-height: 0; }
+  .pick [aria-invalid="true"] { border-color: #9B2C1F; }
+  .pay { width: 100%; justify-content: center; margin-top: 4px; min-height: 48px; }
+  .pay[disabled] { opacity: 0.56; cursor: default; transform: none; }
+  .msg { font-size: 14px; line-height: 20px; font-weight: 500; }
+  .msg.bad { color: #9B2C1F; }
+
+  /* Size and add-on picker */
+  dialog.opt { margin: auto; width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: var(--r-xl); background: var(--paper); color: var(--ink); box-shadow: var(--shadow-lg); overflow: auto; }
+  dialog.opt::backdrop { background: rgba(27, 24, 21, 0.56); }
+  .opt form { padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .opt h2 { font-size: 24px; line-height: 32px; padding-right: 48px; }
+  .opt .x { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; font-size: 20px; cursor: pointer; }
+  .opt fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .opt legend { padding: 0; margin-bottom: 4px; font-size: 14px; line-height: 20px; font-weight: 600; }
+  .opt legend span { font-weight: 400; color: var(--muted); }
+  .choice { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 8px 16px; border-radius: var(--r-md); box-shadow: var(--hairline); background: #fff; cursor: pointer; }
+  .choice:has(input:checked) { box-shadow: var(--outline-ink); background: var(--cream); }
+  .choice:has(input:focus-visible) { box-shadow: var(--outline-ink), var(--focus-ring); }
+  .choice input { position: absolute; opacity: 0; }
+  .choice em { font-style: normal; font-size: 14px; line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .choice.off { opacity: 0.56; cursor: default; }
+  .opt .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+  .bar { display: none; }
+  .done { padding: 96px 0; text-align: center; }
+  .done .sun { width: 200px; margin: 0 auto 24px; color: var(--navy); }
+  .done h1 { font-size: 48px; line-height: 1; letter-spacing: -0.02em; }
+  .done p { max-width: 560px; margin: 16px auto 32px; font-size: 18px; line-height: 28px; }
+
+  @media (max-width: 900px) {
+    .oh { padding: 32px 0 16px; } .oh h1 { font-size: 36px; line-height: 40px; } .oh .lead { font-size: 18px; }
+    .ord { padding-bottom: 120px; } .ord .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .jump { top: 64px; margin: 0 -24px 8px; padding: 12px 24px; }
+    .cart { position: static; padding: 20px; }
+    .bar { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 12px 20px; border-radius: var(--r-pill); background: var(--navy); color: var(--cream); font-weight: 600; box-shadow: var(--shadow-sm); }
+    .bar[hidden], .bar.away { display: none; }
+    .done h1 { font-size: 36px; line-height: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .item .add, .oq button { transition: none; transform: none; } }
+</style>
+</head>
+<body>
+<main id="main">
+  <section class="done" id="placed" hidden>
+    <div class="wrap">
+      <span class="art sun" aria-hidden="true"></span>
+      <h1>Order placed.</h1>
+      <p>Thanks. Square has emailed your receipt, and the counter at Bodega Market has your order. Give your name when you get there.</p>
+      <a class="btn" href="oceanside.html">Directions and hours<i class="ph ph-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <div id="ordering">
+    <section class="oh">
+      <div class="wrap">
+        <h1>Order ahead</h1>
+        <p class="lead">Pick up at the counter inside Bodega Market, 3529 Cannon Rd in Oceanside. Order here, pay on Square, skip the line.</p>
+        <p class="status" id="status" role="status">Checking hours</p>
+      </div>
+    </section>
+
+    <section class="ord">
+      <div class="wrap">
+        <div>
+          <nav class="jump" id="jump" aria-label="Menu sections"></nav>
+          <div id="menu" aria-live="polite"><p class="fine">Loading the menu</p></div>
+        </div>
+
+        <aside class="cart" id="your-order" aria-labelledby="cart-h">
+          <h2 id="cart-h">Your order</h2>
+          <p class="cart-empty" id="cart-empty">Nothing here yet. Tap a drink to add it.</p>
+          <ul class="lines" id="lines"></ul>
+          <div id="cart-full" hidden>
+            <div class="sum"><span>Subtotal</span><span id="subtotal"></span></div>
+            <p class="fine">Tax and any tip are added at payment.</p>
+            <form class="pick" id="pick" novalidate>
+              <label>Name for the order<input name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></label>
+              <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-phone"><span class="err" id="e-phone"></span></label>
+              <label>Pickup time<select name="pickup" id="pickup"></select></label>
+              <label>Anything we should know? <textarea name="note" rows="2" maxlength="200"></textarea></label>
+              <button class="btn pay" id="go">Continue to payment<i class="ph ph-arrow-right"></i></button>
+              <p class="msg" id="msg" role="status"></p>
+              <p class="fine">You pay on Square's secure checkout. Card details never touch this site.</p>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</main>
+
+<a class="bar" id="bar" href="#your-order" hidden><span id="bar-count"></span><span id="bar-total"></span></a>
+
+<dialog class="opt" id="opt" aria-labelledby="opt-h">
+  <form method="dialog" id="opt-form">
+    <button class="x" type="button" id="opt-x" aria-label="Close"><i class="ph ph-x"></i></button>
+    <h2 id="opt-h"></h2>
+    <div id="opt-body" style="display:grid;grid-template-columns:minmax(0,1fr);gap:20px"></div>
+    <div class="foot">
+      <div class="oq" role="group" aria-label="Quantity"><button type="button" data-q="-1" aria-label="One fewer"><i class="ph ph-minus"></i></button><span id="opt-q">1</span><button type="button" data-q="1" aria-label="One more"><i class="ph ph-plus"></i></button></div>
+      <button class="btn" id="opt-add" value="add"></button>
+    </div>
+  </form>
+</dialog>
+
+<script src="base.js?v=34"></script>
+<script src="order-config.js?v=34"></script>
+<script>
+(async () => {
+  const el = id => document.getElementById(id);
+  const usd = c => '$' + (c / 100).toFixed(2);
+  const h = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const API = (window.TW_ORDER_API || '').replace(/\/$/, '');
+  const KEY = 'tw-order';
+
+  // Back from Square after paying: show the thank you and empty the order
+  if (new URLSearchParams(location.search).has('placed')) {
+    try { localStorage.removeItem(KEY); } catch {}
+    el('ordering').hidden = true; el('placed').hidden = false;
+    return;
+  }
+
+  let menu;
+  try { menu = await (await fetch('data/square-menu.json', { cache: 'no-cache' })).json(); }
+  catch { el('menu').innerHTML = '<p class="msg bad">The menu did not load. Check your connection and reload the page.</p>'; el('status').textContent = 'Menu unavailable'; return; }
+  const items = new Map(menu.sections.flatMap(s => s.items).map(i => [i.id, i]));
+
+  // ---- Opening hours, read in the market's own timezone ----
+  const tz = menu.location.timezone;
+  const nowParts = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), mins: +p.hour * 60 + +p.minute };
+  };
+  const clock = m => { const hh = Math.floor(m / 60), mm = m % 60; return `${hh % 12 || 12}${mm ? ':' + String(mm).padStart(2, '0') : ''}${hh < 12 ? 'am' : 'pm'}`; };
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const LEAD = 15;      // minutes the counter needs to make an order
+  const LAST = 15;      // last pickup is this long before closing
+  function slots() {
+    const { day, mins } = nowParts();
+    const today = menu.location.hours[day];
+    const out = [];
+    if (today) {
+      const [open, close] = today;
+      if (mins >= open && mins + LEAD <= close - LAST + LEAD) out.push(['asap', `As soon as possible (${LEAD} min)`]);
+      for (let t = Math.ceil(Math.max(mins + LEAD + 5, open + LEAD) / 15) * 15; t <= close - LAST; t += 15) out.push([`${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`, `Today at ${clock(t)}`]);
+    }
+    let next = '';
+    if (!out.length) for (let i = 1; i <= 7; i++) { const d = (day + i) % 7; if (menu.location.hours[d]) { next = `${i === 1 ? 'tomorrow' : DAYS[d]} at ${clock(menu.location.hours[d][0])}`; break; } }
+    const open = today && mins >= today[0] && mins < today[1];
+    return { out, next, open, close: today && today[1] };
+  }
+  function paintHours() {
+    const s = slots();
+    if (!API) { el('status').textContent = 'Online payment opens soon. Browse the menu and build your order'; el('status').classList.add('shut'); }
+    else el('status').textContent = s.out.length ? (s.open ? `Open now, until ${clock(s.close)}` : `Taking orders for today`) : `Closed for today. Ordering opens ${s.next}`;
+    if (API) el('status').classList.toggle('shut', !s.out.length);
+    const keep = el('pickup').value;
+    el('pickup').innerHTML = s.out.map(([v, t]) => `<option value="${v}">${t}</option>`).join('') || '<option value="">No pickup times left today</option>';
+    if ([...el('pickup').options].some(o => o.value === keep)) el('pickup').value = keep;
+    return s;
+  }
+
+  // ---- Menu ----
+  el('jump').innerHTML = menu.sections.map((s, i) => `<a href="#sec-${i}">${h(s.heading)}</a>`).join('');
+  el('menu').innerHTML = menu.sections.map((s, i) => `<section class="sec" id="sec-${i}"><h2>${h(s.heading)}</h2><ul class="items">${s.items.map(it => {
+    const lo = Math.min(...it.variations.map(v => v.amount)), many = it.variations.length > 1;
+    return `<li><button class="item" data-id="${it.id}"${it.soldOut ? ' disabled' : ''}><span><b>${h(it.name)}</b>${it.note ? `<small>${h(it.note)}</small>` : ''}<span class="price">${many ? 'From ' : ''}${usd(lo)}</span></span>${it.soldOut ? '<span class="gone">Sold out</span>' : `<span class="add" aria-hidden="true"><i class="ph ph-plus"></i></span>`}</button></li>`;
+  }).join('')}</ul></section>`).join('');
+
+  // ---- Order ----
+  let order = [];
+  try { order = (JSON.parse(localStorage.getItem(KEY)) || []).filter(l => items.has(l.item)); } catch {}
+  const lineInfo = l => {
+    const it = items.get(l.item), v = it.variations.find(x => x.id === l.variation) || it.variations[0];
+    const mods = it.modifierLists.flatMap(m => m.options).filter(o => l.mods.includes(o.id));
+    const each = v.amount + mods.reduce((n, m) => n + m.amount, 0);
+    return { it, v, mods, each, detail: [it.variations.length > 1 ? v.name : '', ...mods.map(m => m.name)].filter(Boolean).join(', ') };
+  };
+  const same = (a, b) => a.item === b.item && a.variation === b.variation && a.mods.slice().sort().join() === b.mods.slice().sort().join();
+  function paint() {
+    try { localStorage.setItem(KEY, JSON.stringify(order)); } catch {}
+    const count = order.reduce((n, l) => n + l.qty, 0), total = order.reduce((n, l) => n + lineInfo(l).each * l.qty, 0);
+    el('lines').innerHTML = order.map((l, i) => { const x = lineInfo(l); return `<li><span><b>${h(x.it.name)}</b>${x.detail ? `<small>${h(x.detail)}</small>` : ''}</span><span class="amt">${usd(x.each * l.qty)}</span>
+      <span class="oq" role="group" aria-label="Quantity of ${h(x.it.name)}"><button type="button" data-i="${i}" data-d="-1" aria-label="${l.qty === 1 ? 'Remove' : 'One fewer'}"><i class="ph ph-${l.qty === 1 ? 'trash' : 'minus'}"></i></button><span>${l.qty}</span><button type="button" data-i="${i}" data-d="1" aria-label="One more"><i class="ph ph-plus"></i></button></span></li>`; }).join('');
+    el('cart-empty').hidden = !!order.length; el('cart-full').hidden = !order.length;
+    el('subtotal').textContent = usd(total);
+    el('bar').hidden = !order.length; el('bar-count').textContent = `View order · ${count} ${count === 1 ? 'item' : 'items'}`; el('bar-total').textContent = usd(total);
+    gate();
+  }
+  function add(line, btn) {
+    const hit = order.find(l => same(l, line));
+    if (hit) hit.qty = Math.min(10, hit.qty + line.qty); else order.push(line);
+    paint();
+    if (btn) { btn.classList.add('added'); btn.querySelector('.add i').className = 'ph ph-check'; setTimeout(() => { btn.classList.remove('added'); btn.querySelector('.add i').className = 'ph ph-plus'; }, 900); }
+  }
+  el('lines').addEventListener('click', e => {
+    const b = e.target.closest('[data-i]'); if (!b) return;
+    const l = order[+b.dataset.i]; l.qty += +b.dataset.d;
+    if (l.qty < 1) order.splice(+b.dataset.i, 1); else l.qty = Math.min(10, l.qty);
+    paint();
+  });
+
+  // ---- Size and add-on picker ----
+  const dlg = el('opt'); let cur = null, curBtn = null, q = 1;
+  const price = () => { const f = new FormData(el('opt-form')); const v = cur.variations.find(x => x.id === f.get('v')) || cur.variations[0];
+    const ids = [...el('opt-form').querySelectorAll('[data-mod]:checked')].map(i => i.value).filter(Boolean);
+    const each = v.amount + cur.modifierLists.flatMap(m => m.options).filter(o => ids.includes(o.id)).reduce((n, o) => n + o.amount, 0);
+    el('opt-add').textContent = `Add to order · ${usd(each * q)}`; el('opt-q').textContent = q; return { v, ids }; };
+  el('menu').addEventListener('click', e => {
+    const b = e.target.closest('.item'); if (!b || b.disabled) return;
+    const it = items.get(b.dataset.id);
+    if (it.variations.length === 1 && !it.modifierLists.length) return add({ item: it.id, variation: it.variations[0].id, mods: [], qty: 1 }, b);
+    cur = it; curBtn = b; q = 1;
+    el('opt-h').textContent = it.name;
+    const first = it.variations.find(v => !v.soldOut) || it.variations[0];
+    el('opt-body').innerHTML = (it.variations.length > 1 ? `<fieldset><legend>Size</legend>${it.variations.map(v => `<label class="choice${v.soldOut ? ' off' : ''}"><input type="radio" name="v" value="${v.id}"${v === first ? ' checked' : ''}${v.soldOut ? ' disabled' : ''}>${h(v.name)}<em>${v.soldOut ? 'Sold out' : usd(v.amount)}</em></label>`).join('')}</fieldset>` : `<input type="hidden" name="v" value="${first.id}">`) +
+      it.modifierLists.map((m, k) => { const one = m.max === 1, type = one ? 'radio' : 'checkbox';
+        return `<fieldset data-max="${m.max}"><legend>${h(m.name)} <span>${m.min ? 'Pick one' : 'Optional'}</span></legend>${one && !m.min ? `<label class="choice"><input type="radio" data-mod name="m${k}" value="" checked>None<em></em></label>` : ''}${m.options.map((o, j) => `<label class="choice"><input type="${type}" data-mod name="m${k}" value="${o.id}"${one && m.min && j === 0 ? ' checked' : ''}>${h(o.name)}<em>${o.amount ? '+' + usd(o.amount) : ''}</em></label>`).join('')}</fieldset>`; }).join('');
+    price(); dlg.showModal();
+  });
+  el('opt-form').addEventListener('change', e => {
+    const fs = e.target.closest('fieldset[data-max]');
+    if (fs && e.target.type === 'checkbox' && fs.querySelectorAll(':checked').length > +fs.dataset.max) e.target.checked = false;
+    price();
+  });
+  el('opt-form').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) { q = Math.max(1, Math.min(10, q + +b.dataset.q)); price(); } });
+  el('opt-x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  el('opt-form').addEventListener('submit', () => { const { v, ids } = price(); add({ item: cur.id, variation: v.id, mods: ids, qty: q }, curBtn); });
+
+  // ---- Checkout ----
+  const form = el('pick'), go = el('go'), msg = el('msg');
+  const say = (t, bad) => { msg.textContent = t; msg.classList.toggle('bad', !!bad); };
+  function gate() {
+    const s = slots();
+    go.disabled = !order.length || !s.out.length || !API;
+    if (!API) say('Online payment opens soon. For now, order at the counter inside Bodega Market.');
+    else if (!s.out.length) say(`Closed for today. Ordering opens ${s.next}.`);
+    else if (msg.textContent.startsWith('Closed') || msg.textContent.startsWith('Online payment')) say('');
+  }
+  const check = () => {
+    const name = form.elements.name, phone = form.elements.phone;
+    const eN = name.value.trim().length < 2 ? 'Enter the name to call out.' : '';
+    const eP = phone.value.replace(/\D/g, '').length < 10 ? 'Enter a 10 digit mobile number.' : '';
+    el('e-name').textContent = eN; name.setAttribute('aria-invalid', !!eN);
+    el('e-phone').textContent = eP; phone.setAttribute('aria-invalid', !!eP);
+    if (eN) name.focus(); else if (eP) phone.focus();
+    return !eN && !eP;
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (go.disabled || !check()) return;
+    go.disabled = true; say('Sending your order to Square');
+    try {
+      const res = await fetch(API + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        items: order.map(l => ({ variation: l.variation, modifiers: l.mods, quantity: l.qty })),
+        name: form.elements.name.value.trim(), phone: form.elements.phone.value.trim(), pickup: el('pickup').value, note: form.elements.note.value.trim(),
+      }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.url) throw new Error(data.error || 'The order did not go through. Nothing was charged. Try again in a moment.');
+      location.href = data.url;
+    } catch (err) {
+      say(err instanceof TypeError ? 'Could not reach the ordering service. Nothing was charged. Check your connection and try again.' : err.message, true);
+      go.disabled = false;
+    }
+  });
+
+  // The phone bar steps aside once the order itself is on screen
+  new IntersectionObserver(([e]) => el('bar').classList.toggle('away', e.isIntersecting), { threshold: 0.05 }).observe(el('your-order'));
+  paintHours(); paint();
+  setInterval(() => { paintHours(); gate(); }, 60000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+name = "tidewell-order-api"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+LOCATION_ID = "L656D8NSXKJR5"
+SITE_URL = "https://trevorprovencio-bit.github.io/tidewell-coffee"
+ALLOWED_ORIGIN = "https://trevorprovencio-bit.github.io"
+SQUARE_ENV = "production"
+
+# The Square token is a secret, never written here. Set it with:
+#   npx wrangler secret put SQUARE_ACCESS_TOKEN
