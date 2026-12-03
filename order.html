@@ -219,7 +219,7 @@
   }
   function paintHours() {
     const s = slots();
-    if (!API) { el('status').textContent = 'Online payment opens soon. Browse the menu and build your order'; el('status').classList.add('shut'); }
+    if (!API) { el('status').textContent = 'Online payment opens soon'; el('status').classList.add('shut'); }
     else el('status').textContent = s.out.length ? (s.open ? `Open now, until ${clock(s.close)}` : `Taking orders for today`) : `Closed for today. Ordering opens ${s.next}`;
     if (API) el('status').classList.toggle('shut', !s.out.length);
     const keep = el('pickup').value;
