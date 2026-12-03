@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2334506E%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23F6EBD9%27/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="base.css?v=34">
+<link rel="stylesheet" href="base.css?v=35">
 <style>
   /* Direction A + B: Costa's navy hero and tiles, Dreamy's label details and one coffee per screen. */
   .hero { background: var(--navy); color: var(--cream); padding: 80px 0 80px; overflow: hidden; }
@@ -49,6 +49,26 @@
   .tile h3 { font-size: 36px; line-height: 40px; }
   .tile .art { width: 100%; transition: transform 500ms var(--ease); }
   @media (hover: hover) and (pointer: fine) { .tile:hover .art { transform: scale(1.04); } }
+  /* Order ahead callout: a seafoam card with three tilted photos that fan out on hover */
+  .oa-sec { padding: 64px 0 0; }
+  .oa { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 48px; border-radius: var(--r-xl); background: var(--seafoam); color: var(--brown); overflow: hidden; }
+  .oa-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: var(--r-pill); background: var(--brown); color: var(--cream); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+  .oa-tag .burst { width: 16px; height: 16px; animation: oa-spin 12s linear infinite; }
+  @keyframes oa-spin { to { rotate: 360deg; } }
+  .oa h2 { margin-top: 16px; font-size: 60px; line-height: 1; letter-spacing: -0.02em; }
+  .oa p { margin-top: 16px; max-width: 440px; font-size: 20px; line-height: 28px; }
+  .oa .btn { margin-top: 32px; background: var(--brown); color: var(--cream); }
+  .oa-pics { position: relative; height: 320px; }
+  .oa-pics img { position: absolute; top: 50%; left: 50%; width: 46%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-lg); border: 6px solid var(--cream); box-shadow: var(--shadow-sm); translate: -50% -50%; transition: transform 500ms var(--ease); }
+  .oa-pics img:nth-child(1) { transform: translateX(-62%) rotate(-8deg); }
+  .oa-pics img:nth-child(2) { transform: translateX(62%) rotate(7deg); }
+  .oa-pics img:nth-child(3) { transform: translateY(-2%) rotate(-2deg); z-index: 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .oa:hover .oa-pics img:nth-child(1) { transform: translateX(-74%) rotate(-12deg); }
+    .oa:hover .oa-pics img:nth-child(2) { transform: translateX(74%) rotate(11deg); }
+    .oa:hover .oa-pics img:nth-child(3) { transform: translateY(-6%) rotate(0deg) scale(1.03); }
+  }
+  @media (prefers-reduced-motion: reduce) { .oa-tag .burst { animation: none; } .oa-pics img { transition: none; } }
   #menu { background: var(--paper); }
   footer { --foot-bg: var(--navy); }
   @media (max-width: 900px) {
@@ -59,6 +79,7 @@
     .row { grid-template-columns: 1fr; gap: 24px; padding: 32px 0; } .row:nth-child(even) { grid-template-columns: 1fr; } .row:nth-child(even) .row-img { order: 0; }
     .row-img { padding: 32px 64px; } .row h3 { font-size: 36px; line-height: 40px; } .row dl { grid-template-columns: 1fr 1fr; gap: 16px 24px; margin: 24px 0; }
     .tile { aspect-ratio: auto; gap: 16px; }
+    .oa-sec { padding-top: 40px; } .oa { grid-template-columns: 1fr; gap: 32px; padding: 32px 24px; } .oa h2 { font-size: 36px; line-height: 40px; } .oa p { font-size: 18px; } .oa-pics { height: 240px; order: -1; }
   }
 </style>
 </head>
@@ -75,6 +96,24 @@
     </div>
   </section>
   <div class="rule"><span>Small batch</span><span>100% arabica</span><span>Net wt. 12 oz</span></div>
+
+  <section class="oa-sec">
+    <div class="wrap">
+      <a class="oa reveal" href="order.html">
+        <div>
+          <span class="oa-tag"><span data-oa-burst></span><span data-oa-tag>Opening soon in Oceanside</span></span>
+          <h2>Order ahead. <br>Skip the line.</h2>
+          <p>Coffee, cold pressed juice and sandwiches from the Bodega Market counter, built your way and waiting when you walk in.</p>
+          <span class="btn">Start an order<i class="ph ph-arrow-right"></i></span>
+        </div>
+        <div class="oa-pics" aria-hidden="true">
+          <img src="assets/photos/bodega/web/juices-hands.jpg" alt="" loading="lazy" width="400" height="500">
+          <img src="assets/photos/bodega/web/sandwich-close.jpg" alt="" loading="lazy" width="400" height="500">
+          <img src="assets/photos/bodega/web/latte-cup.jpg" alt="" loading="lazy" width="400" height="500">
+        </div>
+      </a>
+    </div>
+  </section>
 
   <section id="shop">
     <div class="wrap">
@@ -107,8 +146,14 @@
     </div>
   </section>
 </main>
-<script src="base.js?v=34"></script>
-<script type="module" src="hero-sea.js?v=34"></script>
-<script src="birds.js?v=34"></script>
+<script src="base.js?v=35"></script>
+<script src="order-config.js?v=35"></script>
+<script>
+  // The callout's tag says whether online payment is switched on yet
+  document.querySelector('[data-oa-burst]').innerHTML = SUN;
+  if (window.TW_ORDER_API) document.querySelector('[data-oa-tag]').textContent = 'Now open in Oceanside';
+</script>
+<script type="module" src="hero-sea.js?v=35"></script>
+<script src="birds.js?v=35"></script>
 </body>
 </html>

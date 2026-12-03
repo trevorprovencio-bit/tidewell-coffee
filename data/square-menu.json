@@ -1,6 +1,6 @@
 {
   "source": "Square catalog, Bodega Market",
-  "synced": "2026-12-03T03:58:52.387Z",
+  "synced": "2026-12-03T04:14:29.641Z",
   "location": {
     "id": "L656D8NSXKJR5",
     "name": "Bodega Market",
@@ -56,7 +56,7 @@
         {
           "id": "M4PJDR6DVLYEDX73QBVJ34RJ",
           "name": "Green #1",
-          "note": "Celery, dino kale, parsley, romaine, green apple, lemon, spinich",
+          "note": "Celery, dino kale, parsley, romaine, green apple, lemon, spinach",
           "soldOut": true,
           "variations": [
             {
@@ -101,7 +101,7 @@
         {
           "id": "RSJ3MMCSFWUN6QNSPOWNDBT4",
           "name": "Black Cherry Kiwi Green Apple Lemon",
-          "note": "Black cherry, kiwi, green, apple and lemon",
+          "note": "Black cherry, kiwi, green apple and lemon",
           "soldOut": false,
           "variations": [
             {
@@ -739,7 +739,7 @@
         },
         {
           "id": "IJTBP3MCPBSJYCESPXL3YC45",
-          "name": "Chat Latte",
+          "name": "Chai Latte",
           "note": "",
           "soldOut": false,
           "variations": [
@@ -785,8 +785,8 @@
       "items": [
         {
           "id": "N5ADJNNAWIG5SWG37O6J2VPU",
-          "name": "Turkey Pesto Sandwhich",
-          "note": "Turkey, arugula, pesto, olive oil, salt, provalone",
+          "name": "Turkey Pesto Sandwich",
+          "note": "Turkey, arugula, pesto, olive oil, salt, provolone",
           "soldOut": true,
           "variations": [
             {
@@ -839,7 +839,7 @@
         },
         {
           "id": "Q2FY6OU36YWVQTFW2RAKJG3D",
-          "name": "Italian Sandwhich",
+          "name": "Italian Sandwich",
           "note": "Prosciutto, salami, ham, arugula, mozzarella, graza olive oil, ayoh dijonayo, peppadew peppers",
           "soldOut": true,
           "variations": [
@@ -947,7 +947,7 @@
         },
         {
           "id": "R37QAP5GJIHRCZKSKWBB5M2F",
-          "name": "Ham and Chees Croissant",
+          "name": "Ham and Cheese Croissant",
           "note": "Delicate, flaky croissant filled with savory ham and melted cheese, offering a perfect balance of textures and flavors.",
           "soldOut": true,
           "variations": [

@@ -25,6 +25,10 @@ const HEADINGS = { Espresso: 'Coffee and tea', Juice: 'Cold pressed juice', Sand
 // cannot keep up with a lunch rush, so the board lists prices and leaves "sold out" to the counter.
 // The order page does use the flag, and the order server checks it live before taking payment.
 const BOARD_SHOWS_SOLD_OUT = false;
+// Spelling slips in the Square catalog, corrected on the site only. The register and Bodega Market's own
+// ordering page still show the originals. Delete a line here once the item is fixed in Square.
+const SPELLING = [[/\bChat Latte\b/g, 'Chai Latte'], [/Sandwhich/g, 'Sandwich'], [/\bChees\b/g, 'Cheese'], [/spinich/gi, 'spinach'], [/provalone/gi, 'provolone'], [/green, apple/gi, 'green apple']];
+const spell = s => SPELLING.reduce((t, [from, to]) => t.replace(from, to), s);
 
 async function square(path, body) {
   const token = process.env.SQUARE_ACCESS_TOKEN;
@@ -109,7 +113,7 @@ function normalise(objects) {
     }).filter(l => l.options.length).sort((a, b) => a.ordinal - b.ordinal).map(({ ordinal, ...l }) => l);
 
     if (!sections.has(cat.name)) sections.set(cat.name, { name: cat.name, heading: HEADINGS[cat.name] || cat.name, ordinal: cat.ordinal, items: [] });
-    sections.get(cat.name).items.push({ id: o.id, name: tidy(name), note, soldOut: variations.every(v => v.soldOut), variations, modifierLists });
+    sections.get(cat.name).items.push({ id: o.id, name: spell(tidy(name)), note: spell(note), soldOut: variations.every(v => v.soldOut), variations, modifierLists });
   }
   return { sections: [...sections.values()].sort((a, b) => a.ordinal - b.ordinal).map(({ ordinal, ...s }) => s), skipped };
 }
