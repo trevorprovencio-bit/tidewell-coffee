@@ -1,6 +1,6 @@
 # Order server
 
-A small Cloudflare Worker that turns an order from `order.html` into a Square checkout page.
+A small Cloudflare Worker that turns an order from the order page (`app/order/`) into a Square checkout page.
 
 The order page sends Square catalog IDs and quantities, nothing else. The Worker looks each one up in
 Square (so prices always come from the register), checks stock, add-ons and opening hours, creates a
@@ -22,7 +22,8 @@ pickup order, and returns the address of Square's hosted checkout. Card details 
    npx wrangler secret put SQUARE_ACCESS_TOKEN
    ```
 
-4. Put the Worker's address (printed by the deploy) into `../order-config.js`, then publish the site.
+4. Set `NEXT_PUBLIC_ORDER_API` to the Worker's address (printed by the deploy) where the site is built:
+   a repository variable for the GitHub build, or `.env.local` on your own machine. Then rebuild and publish the site.
 
 To try it without real money first, set `SQUARE_ENV = "sandbox"` in `wrangler.toml` and use the
 application's sandbox token and a sandbox location ID.

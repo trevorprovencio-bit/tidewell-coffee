@@ -1,0 +1,60 @@
+/* Cafe menu, set like the printed card: one ink on paper inside a hairline frame, the skater
+   up top, the motto between two rules, two columns split by a vertical rule, section titles
+   that run out into a line, and dotted leaders from each drink to its price. */
+:root { --bg: var(--cream); --paper: var(--cream); --rule: var(--ink); --foot-bg: var(--ink); }
+
+.sheet { padding: 48px 24px 96px; }
+.mcard { max-width: 1040px; margin: 0 auto; background: var(--paper); border: 1.5px solid var(--rule); padding: 48px; }
+
+.head { text-align: center; }
+.head h1 { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; }
+.head .skater { display: block; width: min(100%, 400px); margin: 24px auto 32px; color: var(--ink); }
+.motto { display: flex; justify-content: center; gap: 12px 32px; flex-wrap: wrap; padding: 12px 0; border-top: 1.5px solid var(--rule); border-bottom: 1.5px solid var(--rule); font-size: 14px; line-height: 20px; letter-spacing: 0.32em; text-transform: uppercase; }
+.motto span + span::before { content: "•"; margin-right: 32px; letter-spacing: 0; }
+.hours { margin-top: 24px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.hours a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; margin-top: 40px; }
+.col { display: grid; gap: 48px; align-content: start; padding-right: 40px; }
+.col + .col { padding: 0 0 0 40px; border-left: 1.5px solid var(--rule); }
+.mcard section { padding: 0; }
+
+.mcard h2 { display: flex; align-items: center; gap: 16px; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+.mcard h2::after { content: ""; flex: 1; min-width: 24px; border-top: 1.5px solid var(--rule); }
+.mcard h3 { font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; margin-top: 16px; }
+
+.items { list-style: none; padding: 0; margin: 0; }
+.items li { display: flex; align-items: baseline; gap: 8px; padding: 4px 0; font-size: 18px; line-height: 28px; }
+.items .n { text-transform: uppercase; letter-spacing: 0.02em; }
+.items .d { flex: 1; min-width: 24px; border-bottom: 2px dotted currentColor; opacity: 0.56; transform: translateY(-4px); }
+.items b { font-weight: 400; font-variant-numeric: tabular-nums; }
+/* Each list draws once as it scrolls in: the dotted leader runs out to the price, then the price lands */
+:where(.js) .items .d { scale: 0 1; transform-origin: left center; transition: scale 700ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i, 0) * 50ms); }
+:where(.js) .items b { opacity: 0; transition: opacity 500ms var(--ease) calc(var(--i, 0) * 50ms + 400ms); }
+.items.drawn .d { scale: 1 1; } .items.drawn b { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .items .d, .items b { transition: none; } }
+.items .note { display: block; padding: 0 0 4px; font-size: 16px; line-height: 24px; color: var(--muted); }
+.items .plain .n { text-transform: none; letter-spacing: 0; }
+.items .gap { display: block; padding: 0; margin: 12px 0; border-top: 3px dotted var(--ink); opacity: 0.72; }
+
+.boxed { margin-top: 12px; padding: 8px 12px; border: 1.5px solid var(--rule); border-radius: var(--r-md); text-align: center; font-size: 18px; line-height: 28px; }
+.ask { margin-top: 4px; font-size: 16px; line-height: 24px; color: var(--muted); }
+.mcard .btn { margin-top: 16px; background: var(--ink); color: var(--paper); }
+
+.place { display: flex; align-items: center; gap: 24px; margin-top: 56px; font-size: 14px; line-height: 20px; letter-spacing: 0.32em; text-transform: uppercase; }
+.place::before, .place::after { content: ""; flex: 1; border-top: 1.5px solid var(--rule); }
+
+@media (max-width: 900px) {
+  .sheet { padding: 24px 16px 64px; }
+  .mcard { padding: 32px 16px; }
+  .head .skater { width: min(100%, 280px); }
+  .motto { flex-direction: column; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; letter-spacing: 0.24em; }
+  .motto span + span::before { content: none; }
+  .cols { grid-template-columns: 1fr; gap: 40px; margin-top: 32px; }
+  .col { gap: 40px; padding: 0; }
+  .col + .col { padding: 0; border-left: 0; }
+  .mcard h2 { font-size: 24px; line-height: 32px; }
+  .items li { font-size: 16px; line-height: 24px; padding: 8px 0; }
+  .boxed { font-size: 16px; line-height: 24px; }
+  .place { margin-top: 40px; gap: 16px; font-size: 12px; line-height: 16px; letter-spacing: 0.24em; }
+}

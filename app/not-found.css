@@ -1,0 +1,9 @@
+footer { --foot-bg: var(--ink); }
+.lost { min-height: 64vh; display: grid; align-items: center; background: var(--navy); color: var(--cream); position: relative; overflow: hidden; }
+.lost .wrap { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.lost h1 { font-size: 72px; line-height: 1; letter-spacing: -0.02em; }
+.lost p { margin-top: 16px; font-size: 18px; line-height: 28px; max-width: 480px; }
+.lost .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.lost .btn { background: var(--cream); color: var(--navy); } .lost .btn.ghost { background: transparent; color: var(--cream); }
+.lost .surfer { width: 80%; justify-self: center; }
+@media (max-width: 900px) { .lost .wrap { grid-template-columns: 1fr; } .lost h1 { font-size: 48px; } .lost .surfer { width: 64%; order: -1; } }

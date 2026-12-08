@@ -1,6 +1,6 @@
-# Keeps the Oceanside menu board in step with the Bodega Market Square catalog.
+# Keeps the menu in step with the Bodega Market Square catalog.
 # Needs one repository secret, SQUARE_ACCESS_TOKEN: a Square access token with read access to items.
-# Until that secret exists the job does nothing.
+# Until that secret exists the job does nothing. When the menu changes, the site is rebuilt by pages.yml.
 name: Sync menu from Square
 on:
   schedule:
@@ -25,7 +25,7 @@ jobs:
         if: steps.gate.outputs.ready == 'yes'
         with:
           node-version: 22
-      - name: Pull the catalog and rebuild the board
+      - name: Pull the catalog
         if: steps.gate.outputs.ready == 'yes'
         run: node tools/square-menu-sync.mjs
       - name: Commit the menu if it changed
@@ -34,6 +34,6 @@ jobs:
           if git diff --quiet; then echo "Menu unchanged."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/square-menu.json oceanside.html
-          git commit -m "Update the Oceanside menu from Square"
+          git add data/square-menu.json
+          git commit -m "Update the menu from Square"
           git push

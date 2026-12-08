@@ -1,14 +1,13 @@
 #!/usr/bin/env node
-// Pulls the Bodega Market catalog from Square and writes it into the site.
+// Pulls the Bodega Market catalog from Square and saves it for the site to build from.
 //
 //   node tools/square-menu-sync.mjs                 live, needs SQUARE_ACCESS_TOKEN (read access to items and merchant profile)
 //   node tools/square-menu-sync.mjs --from a.json   from saved Square responses (catalog searches and a location), any order
 //
-// It writes two things:
-//   data/square-menu.json   the menu as plain data: sizes, add-ons, stock and opening hours. The order page reads this.
-//   oceanside.html          the menu board between the square-menu markers, as plain HTML
+// It writes data/square-menu.json: the menu as plain data, with sizes, add-ons, stock and opening hours.
+// The order page and the Oceanside menu board are both built from that file, so rebuild the site after it changes.
 //
-// The site stays static: the token never reaches the browser, and the board needs no script to show the menu.
+// The token never reaches the browser.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,14 +16,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const API = 'https://connect.squareup.com/v2';
 const LOCATION = process.env.SQUARE_LOCATION_ID || 'L656D8NSXKJR5';
 
-// Which Square categories go in which column of the board, and the heading each gets on the site.
-// A category Square adds later lands in the last column under its own Square name.
-const COLUMNS = [['Specialty Lattes'], ['Coffees', 'Matcha'], ['Teas & Refreshers', 'Whole Bean Coffee']];
+// The heading each Square category gets on the site. One that Square adds later keeps its own Square name.
 const HEADINGS = { 'Specialty Lattes': 'Specialty lattes', Coffees: 'Coffee', Matcha: 'Matcha', 'Teas & Refreshers': 'Teas and refreshers', 'Whole Bean Coffee': 'Whole bean coffee' };
-// Square's sold out switch stays on until someone clears it at the register, and a once a day sync
-// cannot keep up with a lunch rush, so the board lists prices and leaves "sold out" to the counter.
-// The order page does use the flag, and the order server checks it live before taking payment.
-const BOARD_SHOWS_SOLD_OUT = false;
 // Spelling slips in the Square catalog, corrected on the site only. The register and Bodega Market's own
 // ordering page still show the originals. Delete a line here once the item is fixed in Square.
 const SPELLING = [[/\bChat Latte\b/g, 'Chai Latte'], [/Sandwhich/g, 'Sandwich'], [/\bChees\b/g, 'Cheese'], [/spinich/gi, 'spinach'], [/provalone/gi, 'provolone'], [/green, apple/gi, 'green apple'], [/rockys matcha/gi, "Rocky's Matcha"]];
@@ -62,8 +55,6 @@ function readSaved(files) {
   return { objects, location };
 }
 
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const money = cents => (cents / 100).toFixed(2);
 const tidy = s => (s || '').replace(/\s+/g, ' ').replace(/[\s,;-]+$/, '').trim();
 // "Fuji, Green Apple & Lime" reads better on the site as "Fuji, green apple and lime"
 const sentence = s => { const t = tidy(s).replace(/\s*&\s*/g, ' and '); return t ? t[0].toUpperCase() + t.slice(1).toLowerCase() : ''; };
@@ -129,29 +120,6 @@ function hours(location) {
   });
 }
 
-function board(menu) {
-  const burst = '<svg class="burst" viewBox="-12 -12 24 24" fill="currentColor" aria-hidden="true"><circle r="3"/>' +
-    Array.from({ length: 12 }, (_, i) => `<ellipse cy="-8" rx="1.4" ry="3.4" transform="rotate(${i * 30})"/>`).join('') + '</svg>';
-  const placed = new Set(COLUMNS.flat());
-  const cols = COLUMNS.map((names, i) => [...names, ...(i === COLUMNS.length - 1 ? menu.sections.map(s => s.name).filter(n => !placed.has(n)) : [])]);
-  const line = it => {
-    // "Earl Grey 12 oz", "Hibiscus 12 oz" and so on come down to the sizes and prices they share.
-    const uniq = a => [...new Set(a)];
-    const oz = it.variations.map(v => v.name.match(/(\d+)\s*oz$/i)?.[1]);
-    const sizes = it.variations.length > 1 && oz.every(Boolean) ? uniq(oz).join(' or ') + ' oz' : '';
-    const note = [sizes, it.note].filter(Boolean).join(' · ');
-    const out = BOARD_SHOWS_SOLD_OUT && it.soldOut;
-    return `<li${out ? ' class="out"' : ''}><span class="n">${esc(it.name)}${note ? `<small>${esc(note)}</small>` : ''}</span><i class="dots"></i><b>${out ? 'Sold out' : uniq(it.variations.map(v => money(v.amount))).join(' / ')}</b></li>`;
-  };
-  const section = s => `<div class="sq-sec"><h3>${burst}${esc(s.heading)}</h3><ul>${s.items.map(line).join('\n')}</ul></div>`;
-  const art = '<span class="art skater lp-art" role="img" aria-label="Line drawing of a skater under a sunburst"></span>';
-  const when = new Date(menu.synced).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Los_Angeles' });
-  return `      <div class="lp-cols">\n` + cols.map((names, i) => {
-    const secs = names.map(n => menu.sections.find(s => s.name === n)).filter(Boolean);
-    return secs.length ? `        <div class="reveal">${secs.map(section).join('\n')}${i === 0 ? art : ''}</div>` : '';
-  }).filter(Boolean).join('\n') + `\n      </div>\n      <p class="sq-stamp">Prices straight from the Bodega Market register, last checked ${when}.</p>\n`;
-}
-
 const from = process.argv.indexOf('--from');
 const { objects, location } = from > -1 ? readSaved(process.argv.slice(from + 1)) : await fetchLive();
 const { sections, skipped } = normalise(objects);
@@ -168,11 +136,6 @@ if (previous && JSON.stringify({ location: previous.location, sections: previous
 } else {
   mkdirSync(dirname(jsonPath), { recursive: true });
   writeFileSync(jsonPath, JSON.stringify(menu, null, 2) + '\n');
-  const pagePath = join(ROOT, 'oceanside.html');
-  const page = readFileSync(pagePath, 'utf8');
-  const re = /(<!-- square-menu:start -->\n)[\s\S]*?( *<!-- square-menu:end -->)/;
-  if (!re.test(page)) throw new Error('oceanside.html is missing the square-menu markers');
-  writeFileSync(pagePath, page.replace(re, (_, a, b) => a + board(menu) + b));
   console.log(`Wrote ${sections.reduce((n, s) => n + s.items.length, 0)} items in ${sections.length} sections.`);
 }
 for (const s of skipped) console.log(`Skipped "${s.name}": ${s.why}`);

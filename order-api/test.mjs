@@ -47,7 +47,7 @@ const expect = async (label, res, status, test) => {
 await expect('a valid order returns the Square checkout link', await post(good), 200, d => d.url === 'https://square.link/u/test');
 const li = lastLink.order.line_items[0];
 const sent = lastLink.order.location_id === env.LOCATION_ID && li.catalog_object_id === v(latte, 1) && li.quantity === '2' && li.modifiers.length === 2 && !('base_price_money' in li)
-  && lastLink.order.fulfillments[0].pickup_details.recipient.phone_number === '+17605550142' && lastLink.checkout_options.redirect_url === 'https://example.test/site/order.html?placed=1';
+  && lastLink.order.fulfillments[0].pickup_details.recipient.phone_number === '+17605550142' && lastLink.checkout_options.redirect_url === 'https://example.test/site/order/?placed=1';
 if (!sent) failed++;
 console.log(`${sent ? 'pass' : 'FAIL'}  the order sent to Square carries IDs and quantities only, pickup details and the return address`);
 

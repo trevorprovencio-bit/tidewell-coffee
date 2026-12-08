@@ -148,7 +148,7 @@ async function checkout(body, env) {
       }],
       pricing_options: { auto_apply_taxes: true, auto_apply_discounts: true },
     },
-    checkout_options: { redirect_url: `${env.SITE_URL}/order.html?placed=1`, allow_tipping: true, ask_for_shipping_address: false },
+    checkout_options: { redirect_url: `${env.SITE_URL}/order/?placed=1`, allow_tipping: true, ask_for_shipping_address: false },
     pre_populated_data: { buyer_phone_number: phone },
   });
   const url = link.payment_link?.url;
