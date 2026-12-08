@@ -19,15 +19,15 @@ const LOCATION = process.env.SQUARE_LOCATION_ID || 'L656D8NSXKJR5';
 
 // Which Square categories go in which column of the board, and the heading each gets on the site.
 // A category Square adds later lands in the last column under its own Square name.
-const COLUMNS = [['Espresso'], ['Juice'], ['Sandwich', 'Bakery', 'Sides', 'Grab & Go']];
-const HEADINGS = { Espresso: 'Coffee and tea', Juice: 'Cold pressed juice', Sandwich: 'Sandwiches', Bakery: 'Bakery', Sides: 'Sides', 'Grab & Go': 'Grab and go' };
+const COLUMNS = [['Specialty Lattes'], ['Coffees', 'Matcha'], ['Teas & Refreshers', 'Whole Bean Coffee']];
+const HEADINGS = { 'Specialty Lattes': 'Specialty lattes', Coffees: 'Coffee', Matcha: 'Matcha', 'Teas & Refreshers': 'Teas and refreshers', 'Whole Bean Coffee': 'Whole bean coffee' };
 // Square's sold out switch stays on until someone clears it at the register, and a once a day sync
 // cannot keep up with a lunch rush, so the board lists prices and leaves "sold out" to the counter.
 // The order page does use the flag, and the order server checks it live before taking payment.
 const BOARD_SHOWS_SOLD_OUT = false;
 // Spelling slips in the Square catalog, corrected on the site only. The register and Bodega Market's own
 // ordering page still show the originals. Delete a line here once the item is fixed in Square.
-const SPELLING = [[/\bChat Latte\b/g, 'Chai Latte'], [/Sandwhich/g, 'Sandwich'], [/\bChees\b/g, 'Cheese'], [/spinich/gi, 'spinach'], [/provalone/gi, 'provolone'], [/green, apple/gi, 'green apple']];
+const SPELLING = [[/\bChat Latte\b/g, 'Chai Latte'], [/Sandwhich/g, 'Sandwich'], [/\bChees\b/g, 'Cheese'], [/spinich/gi, 'spinach'], [/provalone/gi, 'provolone'], [/green, apple/gi, 'green apple'], [/rockys matcha/gi, "Rocky's Matcha"]];
 const spell = s => SPELLING.reduce((t, [from, to]) => t.replace(from, to), s);
 
 async function square(path, body) {
@@ -113,7 +113,8 @@ function normalise(objects) {
     }).filter(l => l.options.length).sort((a, b) => a.ordinal - b.ordinal).map(({ ordinal, ...l }) => l);
 
     if (!sections.has(cat.name)) sections.set(cat.name, { name: cat.name, heading: HEADINGS[cat.name] || cat.name, ordinal: cat.ordinal, items: [] });
-    sections.get(cat.name).items.push({ id: o.id, name: spell(tidy(name)), note: spell(note), soldOut: variations.every(v => v.soldOut), variations, modifierLists });
+    if (note.toLowerCase() === (HEADINGS[cat.name] || cat.name).toLowerCase()) note = '';
+    sections.get(cat.name).items.push({ id: o.id, name: spell(tidy(name).replace(/\s+-\s+/g, ', ')), note: spell(note), soldOut: variations.every(v => v.soldOut), variations, modifierLists });
   }
   return { sections: [...sections.values()].sort((a, b) => a.ordinal - b.ordinal).map(({ ordinal, ...s }) => s), skipped };
 }
@@ -134,10 +135,13 @@ function board(menu) {
   const placed = new Set(COLUMNS.flat());
   const cols = COLUMNS.map((names, i) => [...names, ...(i === COLUMNS.length - 1 ? menu.sections.map(s => s.name).filter(n => !placed.has(n)) : [])]);
   const line = it => {
-    const sizes = it.variations.length > 1 ? it.variations.map(v => v.name.replace(/\s*oz$/i, '')).join(' or ') + ' oz' : '';
+    // "Earl Grey 12 oz", "Hibiscus 12 oz" and so on come down to the sizes and prices they share.
+    const uniq = a => [...new Set(a)];
+    const oz = it.variations.map(v => v.name.match(/(\d+)\s*oz$/i)?.[1]);
+    const sizes = it.variations.length > 1 && oz.every(Boolean) ? uniq(oz).join(' or ') + ' oz' : '';
     const note = [sizes, it.note].filter(Boolean).join(' · ');
     const out = BOARD_SHOWS_SOLD_OUT && it.soldOut;
-    return `<li${out ? ' class="out"' : ''}><span class="n">${esc(it.name)}${note ? `<small>${esc(note)}</small>` : ''}</span><i class="dots"></i><b>${out ? 'Sold out' : it.variations.map(v => money(v.amount)).join(' / ')}</b></li>`;
+    return `<li${out ? ' class="out"' : ''}><span class="n">${esc(it.name)}${note ? `<small>${esc(note)}</small>` : ''}</span><i class="dots"></i><b>${out ? 'Sold out' : uniq(it.variations.map(v => money(v.amount))).join(' / ')}</b></li>`;
   };
   const section = s => `<div class="sq-sec"><h3>${burst}${esc(s.heading)}</h3><ul>${s.items.map(line).join('\n')}</ul></div>`;
   const art = '<span class="art skater lp-art" role="img" aria-label="Line drawing of a skater under a sunburst"></span>';
