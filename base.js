@@ -19,7 +19,7 @@ const LOCATIONS = [
     map: 'https://www.google.com/maps/search/?api=1&query=1215+San+Elijo+Rd+S+San+Marcos+CA' },
   { id: 'oceanside', page: 'oceanside.html', name: 'Oceanside', place: 'Inside Bodega Market', cardPlace: false, addr: ['3529 Cannon Rd, Suite 2D', 'Oceanside, CA'],
     blurb: 'Our second home. Tidewell coffee on the bar at Bodega Market, next to cold pressed juice, focaccia sandwiches and a full market.',
-    hours: [['Monday to Saturday', '8am to 3pm'], ['Sunday', 'Closed']], img: 'assets/photos/bags-shelf.jpg', alt: 'Bags of Tidewell coffee on the counter at Bodega Market under the hand lettered hot coffee sign',
+    hours: [['Monday to Saturday', '7am to 3pm'], ['Sunday', '8am to 2pm']], img: 'assets/photos/bags-shelf.jpg', alt: 'Bags of Tidewell coffee on the counter at Bodega Market under the hand lettered hot coffee sign',
     map: 'https://www.google.com/maps/search/?api=1&query=Bodega+Market+3529+Cannon+Rd+Oceanside+CA' },
 ];
 const TICKER = ['Small batch coffee roasted in San Diego, CA', 'Good coffee. Good people. Brighter days.', 'Now pouring in San Marcos and Oceanside', '100% arabica in every 12 oz bag', 'Whole bean or ground, your call'];
