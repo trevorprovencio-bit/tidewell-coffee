@@ -29,8 +29,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-          NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          # Served from its own domain (public/CNAME), so there is no base folder
+          NEXT_PUBLIC_SITE_URL: https://new.tidewellcoffeeco.com
           NEXT_PUBLIC_ORDER_API: ${{ vars.ORDER_API }}
       - uses: actions/upload-pages-artifact@v3
         with:

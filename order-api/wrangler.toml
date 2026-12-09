@@ -4,8 +4,8 @@ compatibility_date = "2026-01-01"
 
 [vars]
 LOCATION_ID = "L656D8NSXKJR5"
-SITE_URL = "https://trevorprovencio-bit.github.io/tidewell-coffee"
-ALLOWED_ORIGIN = "https://trevorprovencio-bit.github.io"
+SITE_URL = "https://new.tidewellcoffeeco.com"
+ALLOWED_ORIGIN = "https://new.tidewellcoffeeco.com"
 SQUARE_ENV = "production"
 
 # The Square token is a secret, never written here. Set it with:
