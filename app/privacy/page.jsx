@@ -21,14 +21,14 @@ export default function PrivacyPage() {
             <p className="draft">Draft, not yet reviewed</p>
             <h2>What we collect</h2>
             <p>
-              When you place an order we collect your name, email, shipping address and order details. When you ask for a catering quote we collect the event details you enter. When you join the mailing list we collect your email address.
+              When you place an order we collect your name, email, shipping address and order details. When you send us a message or ask for a catering quote we collect your name, email and what you enter in the form. When you join the mailing list we collect your email address.
             </p>
             <h2>Payments</h2>
             <p>Card payments are handled by Square. Your card number goes straight to Square and is never stored on this site.</p>
-            <h2>Catering requests</h2>
-            <p>Catering quote requests are collected through Flashquotes, which stores what you submit so we can prepare and send your quote.</p>
+            <h2>Messages, catering requests and sign-ups</h2>
+            <p>Our forms are sent through Formspree, which emails us what you submit and keeps a copy, so we can reply, prepare your quote or add you to the list.</p>
             <h2>How we use it</h2>
-            <p>We use your details to fill orders, answer catering requests and send the emails you asked for. We do not sell your information.</p>
+            <p>We use your details to fill orders, answer messages and catering requests, and send the emails you asked for. We do not sell your information.</p>
             <h2>Your choices</h2>
             <p>
               You can unsubscribe from the mailing list using the link in any email. To see or delete the details we hold about you, message us on Instagram at tidewellcoffeeco.

@@ -95,7 +95,6 @@
 .fq [aria-invalid="true"] { border-color: #A3341F; }
 .fq .btn { justify-self: start; background: var(--navy); color: var(--cream); }
 .fq-msg { grid-column: 1 / -1; font-weight: 600; min-height: 24px; }
-.fq-note { grid-column: 1 / -1; font-size: 12px; line-height: 16px; color: var(--muted); }
 
 #faq { background: var(--paper); }
 .faq { max-width: 800px; border-bottom: 1.5px solid var(--ink); }

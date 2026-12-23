@@ -229,10 +229,9 @@ export default function CateringPage() {
                 <p>Somewhere else in San Diego County? Ask anyway. We are happy to travel.</p>
               </div>
             </div>
-            {/* PLACEHOLDER: replace this whole form with the Flashquotes embed code
+            {/* If catering moves to Flashquotes, its embed code replaces this form
            (Flashquotes: Forms > lead intake form > Share > embed > WordPress or General Embeds) */}
-            <CheckedForm className="fq" kind="quote" msgClass="fq-msg" aria-label="Catering quote request"
-              note={<p className="fq-note">Form preview only. The live form will be the Flashquotes intake form, styled to match.</p>}>
+            <CheckedForm className="fq" kind="quote" msgClass="fq-msg" aria-label="Catering quote request">
               <label>Your name<input name="name" autoComplete="name" required /></label>
               {' '}
               <label>Email<input name="email" type="email" autoComplete="email" required /></label>

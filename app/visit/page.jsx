@@ -55,7 +55,6 @@ export default function VisitPage() {
                 </li>
               </ul>
             </div>
-            {/* PLACEHOLDER: this form sends nothing yet. Wire it to an inbox before launch. */}
             <CheckedForm className="cform" kind="contact" msgClass="cform-msg" aria-label="Contact Tidewell Coffee Co.">
               <label>Your name<input name="name" autoComplete="name" required /></label>
               {' '}
