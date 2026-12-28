@@ -1,68 +1,79 @@
 'use client';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ORDER_API, url } from '@/lib/site';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { choiceLists, choiceWords, loadShop, loadSquare, placeOrder, priceOrder, readLine, unfinished, usd } from '@/lib/order';
+import { LOCATIONS } from '@/lib/site';
+import Placed from './Placed';
 
-const API = ORDER_API.replace(/\/$/, '');
-const KEY = 'tw-order';
-const LEAD = 15;      // minutes the counter needs to make an order
-const LAST = 15;      // last pickup is this long before closing
-const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const usd = c => '$' + (c / 100).toFixed(2);
-const clock = m => { const hh = Math.floor(m / 60), mm = m % 60; return `${hh % 12 || 12}${mm ? ':' + String(mm).padStart(2, '0') : ''}${hh < 12 ? 'am' : 'pm'}`; };
+const CART = 'tw-order', PAY_KEY = 'tw-pay';
+const CART_SPOT = LOCATIONS.find(l => l.id === 'san-marcos');
+const OFFLINE = { title: 'We lost the connection', body: 'Your order may still have gone through. Tap Place order again to check. You won\'t be charged twice.' };
+// The page only sends a full name and number, so "details" for a key sent before means its order is under another number
+const OTHER_PHONE = { title: 'This order may already have gone through', body: 'It was sent from this page before, under another phone number. Nothing was charged just now. Put that number back to see it, or ask at the cart.' };
+const same = (a, b) => a.item === b.item && a.size === b.size && a.mods.slice().sort().join() === b.mods.slice().sort().join();
+// Answers after which the same payment may still be open: the next tap has to carry the same key.
+const keepsKey = error => error === 'in_progress' || error === 'details';
+const store = (kind, key, value) => { try { value === null ? window[kind].removeItem(key) : window[kind].setItem(key, value); } catch { /* private window */ } };
+const stored = (kind, key) => { try { return window[kind].getItem(key); } catch { return null; } };
+const hashOrder = () => new URLSearchParams(location.hash.slice(1)).get('order');
 
-// Pickup times left today, read in the market's own timezone.
-function slots({ timezone, hours }) {
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: timezone, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
-  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), mins = +p.hour * 60 + +p.minute;
-  const today = hours[day];
-  const out = [];
-  if (today) {
-    const [open, close] = today;
-    if (mins >= open && mins + LEAD <= close - LAST + LEAD) out.push(['asap', `As soon as possible (${LEAD} min)`]);
-    for (let t = Math.ceil(Math.max(mins + LEAD + 5, open + LEAD) / 15) * 15; t <= close - LAST; t += 15) out.push([`${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`, `Today at ${clock(t)}`]);
-  }
-  let next = '';
-  if (!out.length) for (let i = 1; i <= 7; i++) { const d = (day + i) % 7; if (hours[d]) { next = `${i === 1 ? 'tomorrow' : DAYS[d]} at ${clock(hours[d][0])}`; break; } }
-  return { out, next, open: !!today && mins >= today[0] && mins < today[1], close: today && today[1] };
-}
-
-const same = (a, b) => a.item === b.item && a.variation === b.variation && a.mods.slice().sort().join() === b.mods.slice().sort().join();
-
-export default function Order({ menu }) {
-  const items = useMemo(() => new Map(menu.sections.flatMap(s => s.items).map(i => [i.id, i])), [menu]);
-  const [placed, setPlaced] = useState(false);
+export default function Order() {
+  const [shop, setShop] = useState(null);
+  const [down, setDown] = useState('');              // 'off' while ordering is switched off, 'lost' when the menu didn't load
+  const [placed, setPlaced] = useState(null);        // the id of the order being followed
   const [order, setOrder] = useState([]);
   const [loaded, setLoaded] = useState(false);
-  const [times, setTimes] = useState(null);          // null until the page is running in the browser
+  const [gone, setGone] = useState(false);           // something left the menu and came off the order
   const [pickup, setPickup] = useState('');
-  const [picking, setPicking] = useState(null);      // the drink whose size and add-ons are being chosen
-  const [flash, setFlash] = useState(null);          // id of the item just added, for the tick on its button
+  const [picking, setPicking] = useState(null);      // the item whose size and choices are being picked
+  const [flash, setFlash] = useState(null);
   const [fields, setFields] = useState({ name: '', phone: '', note: '' });
   const [errors, setErrors] = useState({});
+  const [tip, setTip] = useState(null);              // { percent } or { other: '2.50' }
+  const [quote, setQuote] = useState(null);          // { for, totalCents, taxCents, feeCents } or { for, problem }
+  const [asked, setAsked] = useState(0);
+  const [card, setCard] = useState(null);
+  const [cardError, setCardError] = useState('');
   const [sending, setSending] = useState(false);
-  const [failure, setFailure] = useState('');
+  const [failure, setFailure] = useState(null);
   const [barAway, setBarAway] = useState(false);
-  const dialog = useRef(null), cart = useRef(null), nameEl = useRef(null), phoneEl = useRef(null);
+  const dialog = useRef(null), cart = useRef(null), nameEl = useRef(null), phoneEl = useRef(null), busy = useRef(false);
 
-  // Back from Square after paying: show the thank you and empty the order
-  useLayoutEffect(() => {
-    if (new URLSearchParams(location.search).has('placed')) {
-      try { localStorage.removeItem(KEY); } catch {}
-      setPlaced(true);
-      return;
-    }
-    try { setOrder((JSON.parse(localStorage.getItem(KEY)) || []).filter(l => items.has(l.item))); } catch {}
-    setLoaded(true);
-  }, [items]);
-  useEffect(() => { if (loaded) try { localStorage.setItem(KEY, JSON.stringify(order)); } catch {} }, [order, loaded]);
+  const refresh = useCallback(async () => {
+    try {
+      const r = await loadShop();
+      if (r.status === 200) { setShop(r.body); setDown(''); } else setDown(r.status === 404 ? 'off' : 'lost');
+    } catch { setDown('lost'); }
+  }, []);
 
-  // Opening hours, checked again every minute
+  // The address holds the order being followed (#order=...), so a reload or a bookmark comes back to it
   useEffect(() => {
-    const tick = () => setTimes(slots(menu.location));
-    tick();
-    const timer = setInterval(tick, 60000);
-    return () => clearInterval(timer);
-  }, [menu]);
+    const read = () => setPlaced(hashOrder());
+    read();
+    try { setOrder((JSON.parse(stored('localStorage', CART)) || []).filter(l => l && l.size && Array.isArray(l.mods) && l.qty > 0)); } catch { /* an old or broken order: start empty */ }
+    setLoaded(true);
+    addEventListener('hashchange', read);
+    return () => removeEventListener('hashchange', read);
+  }, []);
+  useEffect(() => { if (loaded) store('localStorage', CART, JSON.stringify(order)); }, [order, loaded]);
+
+  // The menu, what is sold out and the pickup times, fresh every minute and when the guest comes back to the page
+  useEffect(() => {
+    if (placed) return;
+    const look = () => { if (!document.hidden && !busy.current) refresh(); };
+    look();
+    const timer = setInterval(look, 60000);
+    document.addEventListener('visibilitychange', look);
+    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', look); };
+  }, [placed, refresh]);
+
+  const items = useMemo(() => new Map((shop?.menu ?? []).flatMap(s => s.products).map(i => [i.key, i])), [shop]);
+  // Anything that left the menu comes off the order, and the page says so
+  useEffect(() => {
+    if (!shop || !loaded) return;
+    const kept = order.filter(l => readLine(shop, items, l));
+    if (kept.length < order.length) { setOrder(kept); setGone(true); }
+  }, [shop, items, loaded, order]);
+  const lines = shop ? order.flatMap(l => { const read = readLine(shop, items, l); return read ? [{ ...l, ...read, line: l }] : []; }) : [];
 
   // The phone bar steps aside once the order itself is on screen
   useEffect(() => {
@@ -70,216 +81,296 @@ export default function Order({ menu }) {
     const io = new IntersectionObserver(([e]) => setBarAway(e.isIntersecting), { threshold: 0.05 });
     io.observe(cart.current);
     return () => io.disconnect();
-  }, [placed]);
-
+  }, [shop, placed, down]);
   useEffect(() => { if (picking && !dialog.current.open) dialog.current.showModal(); }, [picking]);
   useEffect(() => { if (!flash) return; const t = setTimeout(() => setFlash(null), 900); return () => clearTimeout(t); }, [flash]);
 
-  const lineInfo = l => {
-    const it = items.get(l.item), v = it.variations.find(x => x.id === l.variation) || it.variations[0];
-    const mods = it.modifierLists.flatMap(m => m.options).filter(o => l.mods.includes(o.id));
-    const each = v.amount + mods.reduce((n, m) => n + m.amount, 0);
-    return { it, each, detail: [it.variations.length > 1 ? v.name : '', ...mods.map(m => m.name)].filter(Boolean).join(', ') };
-  };
+  // The coffee pages link to /order/#beans, the bags on the menu
+  const jumped = useRef(false);
+  useEffect(() => {
+    if (!shop || placed || jumped.current) return;
+    jumped.current = true;
+    const at = location.hash === '#beans' ? shop.menu.findIndex(s => /bean/i.test(s.category)) : -1;
+    if (at >= 0) document.getElementById(`sec-${at}`)?.scrollIntoView();
+  }, [shop, placed]);
+
+  const count = lines.reduce((n, l) => n + l.qty, 0), subtotal = lines.reduce((n, l) => n + l.each * l.qty, 0);
+  const slots = shop?.pickup.slots ?? [];
+  const times = [...(shop?.pickup.open ? [['asap', `Soonest, about ${shop.shop.prepMinutes} min`]] : []), ...slots.map(s => [s.at, s.label])];
+  const open = times.length > 0;
+  const pick = times.some(([v]) => v === pickup) ? pickup : times[0]?.[0] ?? '';
+  const sent = lines.map(l => ({ menuItemId: l.size, quantity: l.qty, modifierIds: l.mods }));
+
+  // The tax and fee come from Square, asked again whenever the order changes
+  const priceFor = JSON.stringify([sent, subtotal]);
+  useEffect(() => {
+    if (!count || !open) return;
+    let stale = false;
+    const timer = setTimeout(async () => {
+      let next = { problem: { title: 'We couldn\'t work out the total', body: 'Check your connection. Nothing was charged.' } };
+      try {
+        const r = await priceOrder({ lines: JSON.parse(priceFor)[0], ...(pick === 'asap' ? {} : { pickupAt: pick }) });
+        if (r.status === 200) next = r.body;
+        else if (r.status === 422) next = { problem: r.body };
+      } catch { /* the words above */ }
+      if (!stale) setQuote({ ...next, for: priceFor });
+    }, 400);
+    return () => { stale = true; clearTimeout(timer); };
+  }, [priceFor, count, open, pick, asked]);
+  const price = quote?.for === priceFor ? quote : null;
+
+  // Square's card form, once there is something to pay for. The ids, not the shop: a refreshed menu must not empty a typed card.
+  const appId = shop?.payments?.applicationId, locationId = shop?.payments?.locationId;
+  const paying = count > 0 && !!appId;
+  useEffect(() => {
+    if (!paying || placed) return;
+    let gone = false, form = null;
+    setCardError('');
+    (async () => {
+      const square = await loadSquare(appId);
+      if (gone) return;
+      form = await square.payments(appId, locationId).card({ style: { input: { fontSize: '16px', color: '#1B1815' }, '.input-container': { borderColor: '#1B1815', borderRadius: '8px' }, '.input-container.is-focus': { borderColor: '#34506E' } } });
+      if (gone) return form.destroy();
+      await form.attach('#card');
+      if (!gone) setCard(form);
+    })().catch(() => { if (!gone) setCardError('The card form didn\'t load. Refresh the page to try again.'); });
+    return () => { gone = true; setCard(null); form?.destroy().catch(() => {}); };
+  }, [paying, placed, appId, locationId]);
+
   const add = line => {
     setOrder(o => o.some(l => same(l, line)) ? o.map(l => same(l, line) ? { ...l, qty: Math.min(10, l.qty + line.qty) } : l) : [...o, line]);
     setFlash(line.item);
   };
-  const step = (i, by) => setOrder(o => o.flatMap((l, n) => n !== i ? [l] : l.qty + by < 1 ? [] : [{ ...l, qty: Math.min(10, l.qty + by) }]));
+  const step = (line, by) => setOrder(o => o.flatMap(l => !same(l, line) ? [l] : l.qty + by < 1 ? [] : [{ ...l, qty: Math.min(10, l.qty + by) }]));
 
-  // A drink with one size and no add-ons goes straight in; anything else opens the picker
+  // An item with one size and no choices goes straight in; anything else opens the picker
   const choose = it => {
-    if (it.variations.length === 1 && !it.modifierLists.length) return add({ item: it.id, variation: it.variations[0].id, mods: [], qty: 1 });
-    const first = it.variations.find(v => !v.soldOut) || it.variations[0];
-    setPicking({ it, variation: first.id, qty: 1, mods: it.modifierLists.map(m => m.max === 1 && m.min ? [m.options[0].id] : []) });
+    const first = it.sizes.find(s => !s.soldOut), lists = choiceLists(shop, it);
+    if (it.sizes.length === 1 && !lists.length) return add({ item: it.key, size: first.id, mods: [], qty: 1 });
+    setPicking({ it, size: first.id, qty: 1, missing: null, mods: lists.flatMap(l => l.options.filter(o => o.onByDefault && !o.soldOut).slice(0, l.maxSelected ?? undefined).map(o => o.id)) });
   };
-  const pickMod = (k, id, list) => setPicking(p => {
-    const cur = p.mods[k];
-    const next = list.max === 1 ? (id ? [id] : []) : cur.includes(id) ? cur.filter(x => x !== id) : cur.length < list.max ? [...cur, id] : cur;
-    return { ...p, mods: p.mods.map((m, n) => n === k ? next : m) };
+  const pickLists = picking ? choiceLists(shop, picking.it) : [];
+  const pickMod = (list, id) => setPicking(p => {
+    const mine = list.options.map(o => o.id), had = p.mods.filter(m => mine.includes(m)), rest = p.mods.filter(m => !mine.includes(m));
+    const next = list.single ? (id ? [id] : []) : had.includes(id) ? had.filter(m => m !== id) : list.maxSelected === null || had.length < list.maxSelected ? [...had, id] : had;
+    return { ...p, missing: null, mods: [...rest, ...next] };
   });
-  const pickedIds = picking ? picking.mods.flat() : [];
-  const pickedEach = picking ? picking.it.variations.find(v => v.id === picking.variation).amount + picking.it.modifierLists.flatMap(m => m.options).filter(o => pickedIds.includes(o.id)).reduce((n, o) => n + o.amount, 0) : 0;
+  const pickedEach = picking ? picking.it.sizes.find(s => s.id === picking.size).priceCents + pickLists.flatMap(l => l.options).filter(o => picking.mods.includes(o.id)).reduce((n, o) => n + o.priceCents, 0) : 0;
+  const addPicked = e => {
+    const need = unfinished(pickLists, picking.mods);
+    if (need) { e.preventDefault(); return setPicking(p => ({ ...p, missing: need.id })); }
+    add({ item: picking.it.key, size: picking.size, mods: picking.mods, qty: picking.qty });
+  };
 
-  const count = order.reduce((n, l) => n + l.qty, 0), total = order.reduce((n, l) => n + lineInfo(l).each * l.qty, 0);
-  const open = !!times?.out.length;
-  const pick = times?.out.some(([v]) => v === pickup) ? pickup : times?.out[0]?.[0] ?? '';
-  const status = !times ? 'Checking hours' : !API ? 'Online ordering opens soon' : open ? (times.open ? `Open now, until ${clock(times.close)}` : 'Taking orders for today') : `Closed for today. Ordering opens ${times.next}`;
-  const message = failure || (sending ? 'Sending your order to Square' : !API ? 'Online ordering opens soon. For now, order at the counter inside Bodega Market.' : times && !open ? `Closed for today. Ordering opens ${times.next}.` : '');
-  const blocked = !order.length || !open || !API || sending;
+  const typedTip = tip?.other !== undefined ? Math.round(Number(tip.other) * 100) || 0 : 0;
+  const tipCents = !shop?.tips?.enabled || !tip ? 0 : tip.percent ? Math.round(subtotal * tip.percent / 100) : typedTip;
+  const status = !shop ? 'Checking the menu' : shop.pickup.open ? `Open now, ready in about ${shop.shop.prepMinutes} min` : shop.pickup.line;
+  const blocked = !count || !open || !card || sending || !price || !!price.problem;
 
   async function submit(e) {
     e.preventDefault();
-    if (blocked) return;
+    if (blocked || busy.current) return;
     const eN = fields.name.trim().length < 2 ? 'Enter the name to call out.' : '';
-    const eP = fields.phone.replace(/\D/g, '').length < 10 ? 'Enter a 10 digit mobile number.' : '';
+    const eP = !/^1?\d{10}$/.test(fields.phone.replace(/\D/g, '')) ? 'Enter a 10 digit mobile number.' : '';
     setErrors({ name: eN, phone: eP });
     if (eN) return nameEl.current.focus();
     if (eP) return phoneEl.current.focus();
-    setSending(true); setFailure('');
+    busy.current = true; setSending(true); setFailure(null);
     try {
-      const res = await fetch(API + '/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-        items: order.map(l => ({ variation: l.variation, modifiers: l.mods, quantity: l.qty })),
-        name: fields.name.trim(), phone: fields.phone.trim(), pickup: pick, note: fields.note.trim(),
-      }) });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.url) throw new Error(data.error || 'The order did not go through. Nothing was charged. Try again in a moment.');
-      location.href = data.url;
-    } catch (err) {
-      setFailure(err instanceof TypeError ? 'Could not reach the ordering service. Nothing was charged. Check your connection and try again.' : err.message);
-      setSending(false);
-    }
+      const token = await card.tokenize().catch(() => null);
+      if (token?.status !== 'OK' || !token.token)
+        return setFailure({ title: 'Check your card', body: token?.errors?.[0]?.message || 'The card form didn\'t answer. Nothing was charged. Try again.' });
+      // One key per payment, kept in the tab: after a lost answer the next tap gets the same order back, never a second charge
+      const before = stored('sessionStorage', PAY_KEY) || payKey.current, key = before || crypto.randomUUID();
+      payKey.current = key; store('sessionStorage', PAY_KEY, key);
+      const forget = () => { payKey.current = null; store('sessionStorage', PAY_KEY, null); };
+      let r;
+      try {
+        r = await placeOrder({
+          name: fields.name.trim(), phone: fields.phone.trim(), note: fields.note.trim() || undefined, lines: sent, tipCents,
+          ...(pick === 'asap' ? {} : { pickupAt: pick }), shownTotalCents: price.totalCents, sourceId: token.token, idempotencyKey: key,
+        });
+      } catch { return setFailure(OFFLINE); }
+      if (r.status === 200) {
+        forget(); setOrder([]); setGone(false); setTip(null);
+        location.hash = 'order=' + r.body.placed.orderId;
+        scrollTo(0, 0);
+        return;
+      }
+      if (r.status !== 422 || !r.body?.error) return setFailure(OFFLINE);
+      if (!keepsKey(r.body.error)) forget();
+      setFailure(r.body.error === 'details' && before ? OTHER_PHONE : { title: r.body.title, body: r.body.body });
+      if (r.body.error === 'price_changed') setQuote(null);
+      if (!keepsKey(r.body.error) && r.body.error !== 'declined') { refresh(); setAsked(n => n + 1); }
+    } finally { busy.current = false; setSending(false); }
   }
-  const field = name => ({ value: fields[name], onChange: e => setFields(f => ({ ...f, [name]: e.target.value })) });
+  const payKey = useRef(null);
+  const field = name => ({ value: fields[name], onChange: e => { setFields(f => ({ ...f, [name]: e.target.value })); setErrors(x => ({ ...x, [name]: '' })); } });
 
-  if (placed) return (
-    <main id="main">
-      <section className="done" id="placed">
-        <div className="wrap">
-          <span className="art sun" aria-hidden="true"></span>
-          <h1>Order placed.</h1>
-          <p>Thanks. Square has emailed your receipt, and the counter at Bodega Market has your order. Give your name when you get there.</p>
-          <a className="btn" href={url('/oceanside/')}>Directions and hours<i className="ph ph-arrow-right"></i></a>
-        </div>
-      </section>
-    </main>
-  );
+  if (placed) return <Placed id={placed} />;
 
   return (
     <>
       <main id="main">
-        <div id="ordering">
-          <section className="oh">
-            <div className="wrap">
-              <h1>Order ahead</h1>
-              <p className="lead">Pick up at the counter inside Bodega Market, 3529 Cannon Rd in Oceanside. Order here, pay on Square, skip the line.</p>
-              <p className={`status${times && (!API || !open) ? ' shut' : ''}`} id="status" role="status">{status}</p>
+        <section className="oh">
+          <div className="wrap">
+            <h1>Order ahead</h1>
+            <p className="lead">Pick up at the Tidewell cart, {CART_SPOT.addr[0]} in San Marcos. Order here, pay here, skip the line. Ordering ahead at Oceanside is coming soon.</p>
+            {down && !shop ? null : <p className={`status${shop && !shop.pickup.open ? ' shut' : ''}`} role="status">{status}</p>}
+            {shop?.fee ? <p className="fine fee">Each order has a {usd(shop.fee.cents)} online ordering fee. It covers the ordering service, not the menu prices.</p> : null}
+          </div>
+        </section>
+        {down && (!shop || down === 'off') ? (
+          <section className="ord">
+            <div className="wrap one">
+              <div className="note" role="alert">
+                <h2>{down === 'off' ? 'Online ordering is off right now' : 'The menu didn\'t load'}</h2>
+                <p>{down === 'off' ? 'You can still order at the cart.' : 'Check your connection and try again. You can also order at the cart.'}</p>
+                <button className="btn" type="button" onClick={refresh}>Try again</button>
+              </div>
             </div>
           </section>
+        ) : !shop ? <div className="ord-wait" aria-hidden="true"></div> : (
           <section className="ord">
             <div className="wrap">
               <div>
-                <nav className="jump" id="jump" aria-label="Menu sections">
-                  {menu.sections.map((s, i) => <a key={s.name} href={`#sec-${i}`}>{s.heading}</a>)}
+                <nav className="jump" aria-label="Menu sections">
+                  {shop.menu.map((s, i) => <a key={s.category} href={`#sec-${i}`} onClick={e => { e.preventDefault(); document.getElementById(`sec-${i}`).scrollIntoView({ behavior: 'smooth' }); }}>{s.category}</a>)}
                 </nav>
-                <div id="menu">
-                  {menu.sections.map((s, i) => (
-                    <section className="sec" id={`sec-${i}`} key={s.name}>
-                      <h2>{s.heading}</h2>
-                      <ul className="items">
-                        {s.items.map(it => {
-                          const lo = Math.min(...it.variations.map(v => v.amount));
-                          return (
-                            <li key={it.id}>
-                              <button className={`item${flash === it.id ? ' added' : ''}`} disabled={it.soldOut} onClick={() => choose(it)}>
-                                <span><b>{it.name}</b>{it.note ? <small>{it.note}</small> : null}<span className="price">{it.variations.length > 1 ? 'From ' : ''}{usd(lo)}</span></span>
-                                {it.soldOut ? <span className="gone">Sold out</span> : <span className="add" aria-hidden="true"><i className={`ph ph-${flash === it.id ? 'check' : 'plus'}`}></i></span>}
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </section>
-                  ))}
-                </div>
+                {shop.menu.map((s, i) => (
+                  <section className="sec" id={`sec-${i}`} key={s.category}>
+                    <h2>{s.category}</h2>
+                    <ul className="items">
+                      {s.products.map(it => (
+                        <li key={it.key}>
+                          <button className={`item${flash === it.key ? ' added' : ''}`} type="button" disabled={it.soldOut} onClick={() => choose(it)}>
+                            <span><b>{it.name}</b>{it.description ? <small>{it.description}</small> : null}<span className="price">{it.hasSizes ? 'From ' : ''}{usd(it.fromCents)}</span></span>
+                            {it.soldOut ? <span className="gone">Sold out</span> : <span className="add" aria-hidden="true"><i className={`ph ph-${flash === it.key ? 'check' : 'plus'}`}></i></span>}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
               </div>
               <aside className="cart" id="your-order" aria-labelledby="cart-h" ref={cart}>
                 <h2 id="cart-h">Your order</h2>
-                {order.length ? null : <p className="cart-empty">Nothing here yet. Tap a drink to add it.</p>}
+                {gone ? <p className="msg bad" role="alert">Something on your order sold out or changed, so we took it off.</p> : null}
+                {count ? null : <p className="cart-empty">Nothing here yet. Tap an item to add it.</p>}
                 <ul className="lines">
-                  {order.map((l, i) => {
-                    const x = lineInfo(l);
-                    return (
-                      <li key={l.variation + l.mods.join()}>
-                        <span><b>{x.it.name}</b>{x.detail ? <small>{x.detail}</small> : null}</span>
-                        <span className="amt">{usd(x.each * l.qty)}</span>
-                        <span className="oq" role="group" aria-label={`Quantity of ${x.it.name}`}>
-                          <button type="button" aria-label={l.qty === 1 ? 'Remove' : 'One fewer'} onClick={() => step(i, -1)}><i className={`ph ph-${l.qty === 1 ? 'trash' : 'minus'}`}></i></button>
-                          <span>{l.qty}</span>
-                          <button type="button" aria-label="One more" onClick={() => step(i, 1)}><i className="ph ph-plus"></i></button>
-                        </span>
-                      </li>
-                    );
-                  })}
+                  {lines.map(l => (
+                    <li key={l.size + l.mods.join()}>
+                      <span><b>{l.item.name}</b>{l.detail ? <small>{l.detail}</small> : null}</span>
+                      <span className="amt">{usd(l.each * l.qty)}</span>
+                      <span className="oq" role="group" aria-label={`Quantity of ${l.item.name}`}>
+                        <button type="button" aria-label={l.qty === 1 ? `Remove ${l.item.name}` : 'One fewer'} onClick={() => step(l.line, -1)}><i className={`ph ph-${l.qty === 1 ? 'trash' : 'minus'}`}></i></button>
+                        <span>{l.qty}</span>
+                        <button type="button" aria-label="One more" disabled={l.qty >= 10} onClick={() => step(l.line, 1)}><i className="ph ph-plus"></i></button>
+                      </span>
+                    </li>
+                  ))}
                 </ul>
-                {order.length ? (
-                  <div>
-                    <div className="sum"><span>Subtotal</span><span>{usd(total)}</span></div>
-                    <p className="fine">Tax and any tip are added at payment.</p>
-                    <form className="pick" noValidate onSubmit={submit}>
-                      <label>
-                        Name for the order
-                        <input name="name" autoComplete="name" required aria-describedby="e-name" aria-invalid={errors.name ? true : undefined} ref={nameEl} {...field('name')} />
-                        <span className="err" id="e-name">{errors.name}</span>
-                      </label>
-                      <label>
-                        Mobile number
-                        <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required aria-describedby="e-phone" aria-invalid={errors.phone ? true : undefined} ref={phoneEl} {...field('phone')} />
-                        <span className="err" id="e-phone">{errors.phone}</span>
-                      </label>
-                      <label>
-                        Pickup time
-                        <select name="pickup" value={pick} onChange={e => setPickup(e.target.value)}>
-                          {open ? times.out.map(([v, t]) => <option key={v} value={v}>{t}</option>) : <option value="">No pickup times left today</option>}
-                        </select>
-                      </label>
-                      <label>Anything we should know? <textarea name="note" rows="2" maxLength="200" {...field('note')} /></label>
-                      <button className="btn pay" disabled={blocked}>Continue to payment<i className="ph ph-arrow-right"></i></button>
-                      <p className={`msg${failure ? ' bad' : ''}`} role="status">{message}</p>
-                      <p className="fine">You pay on Square's secure checkout. Card details never touch this site.</p>
-                    </form>
-                  </div>
+                {count ? (
+                  <form className="pick" noValidate onSubmit={submit}>
+                    <label>
+                      Name for the order
+                      <input name="name" autoComplete="name" maxLength="40" required aria-describedby="e-name" aria-invalid={errors.name ? true : undefined} ref={nameEl} {...field('name')} />
+                      <span className="err" id="e-name">{errors.name}</span>
+                    </label>
+                    <label>
+                      Mobile number
+                      <input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength="20" required aria-describedby="e-phone" aria-invalid={errors.phone ? true : undefined} ref={phoneEl} {...field('phone')} />
+                      <span className="err" id="e-phone">{errors.phone}</span>
+                    </label>
+                    <label>
+                      Pickup time
+                      <select name="pickup" value={pick} onChange={e => setPickup(e.target.value)}>
+                        {open ? times.map(([v, t]) => <option key={v} value={v}>{t}</option>) : <option value="">No pickup times right now</option>}
+                      </select>
+                    </label>
+                    <label>Anything we should know? <textarea name="note" rows="2" maxLength="200" {...field('note')} /></label>
+                    {shop.tips?.enabled ? (
+                      <fieldset className="tips">
+                        <legend>Tip</legend>
+                        <div className="tip-row">
+                          {shop.tips.presets.map(p => <button key={p} type="button" aria-pressed={tip?.percent === p} onClick={() => setTip(tip?.percent === p ? null : { percent: p })}>{p}%<small>{usd(Math.round(subtotal * p / 100))}</small></button>)}
+                          <button type="button" aria-pressed={tip?.other !== undefined} onClick={() => setTip(tip?.other !== undefined ? null : { other: '' })}>Other</button>
+                        </div>
+                        {tip?.other !== undefined ? <label>Tip amount in dollars<input inputMode="decimal" placeholder="0.00" maxLength="8" value={tip.other} onChange={e => { const v = e.target.value; if (/^\d{0,4}(\.\d{0,2})?$/.test(v)) setTip({ other: v }); }} /></label> : null}
+                      </fieldset>
+                    ) : null}
+                    <dl className="totals" aria-live="polite">
+                      <div><dt>Subtotal</dt><dd>{usd(subtotal)}</dd></div>
+                      {price && !price.problem ? <>
+                        {price.feeCents ? <div><dt>{shop.fee?.label ?? 'Online ordering fee'}</dt><dd>{usd(price.feeCents)}</dd></div> : null}
+                        <div><dt>Tax</dt><dd>{usd(price.taxCents)}</dd></div>
+                        {tipCents ? <div><dt>Tip</dt><dd>{usd(tipCents)}</dd></div> : null}
+                        <div className="total"><dt>Total</dt><dd>{usd(price.totalCents + tipCents)}</dd></div>
+                      </> : <div className="total"><dt>Total</dt><dd>{price?.problem ? 'Not ready' : 'Working it out'}</dd></div>}
+                    </dl>
+                    <div className="cardbox">
+                      <span className="cardlabel">Card</span>
+                      <div id="card"></div>
+                      {!card && !cardError ? <p className="fine">Loading the card form</p> : null}
+                      {cardError ? <p className="msg bad" role="alert">{cardError}</p> : null}
+                    </div>
+                    {failure || price?.problem ? <p className="msg bad" role="alert"><b>{(failure || price.problem).title}.</b> {(failure || price.problem).body}{!failure ? <button className="again" type="button" onClick={() => setAsked(n => n + 1)}>Try again</button> : null}</p> : null}
+                    <button className="btn pay" disabled={blocked}>{sending ? 'Placing your order' : price && !price.problem ? `Place order · ${usd(price.totalCents + tipCents)}` : 'Place order'}</button>
+                    <p className="fine">Your card goes straight to Square, which takes the payment. This site never sees the number.</p>
+                  </form>
                 ) : null}
               </aside>
             </div>
           </section>
-        </div>
+        )}
       </main>
-      {order.length ? (
-        <a className={`bar${barAway ? ' away' : ''}`} href="#your-order">
-          <span>View order · {count} {count === 1 ? 'item' : 'items'}</span><span>{usd(total)}</span>
+      {count ? (
+        <a className={`bar${barAway ? ' away' : ''}`} href="#your-order" onClick={e => { e.preventDefault(); cart.current.scrollIntoView({ behavior: 'smooth' }); }}>
+          <span>View order · {count} {count === 1 ? 'item' : 'items'}</span><span>{usd(subtotal)}</span>
         </a>
       ) : null}
       <dialog className="opt" aria-labelledby="opt-h" ref={dialog} onClose={() => setPicking(null)} onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
         {picking ? (
-          <form method="dialog" onSubmit={() => add({ item: picking.it.id, variation: picking.variation, mods: pickedIds, qty: picking.qty })}>
+          <form method="dialog" onSubmit={addPicked}>
             <button className="x" type="button" aria-label="Close" onClick={() => dialog.current.close()}><i className="ph ph-x"></i></button>
             <h2 id="opt-h">{picking.it.name}</h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr)', gap: '20px' }}>
-              {picking.it.variations.length > 1 ? (
-                <fieldset>
-                  <legend>Size</legend>
-                  {picking.it.variations.map(v => (
-                    <label className={`choice${v.soldOut ? ' off' : ''}`} key={v.id}>
-                      <input type="radio" name="v" checked={picking.variation === v.id} disabled={v.soldOut} onChange={() => setPicking(p => ({ ...p, variation: v.id }))} />
-                      {v.name}<em>{v.soldOut ? 'Sold out' : usd(v.amount)}</em>
-                    </label>
-                  ))}
-                </fieldset>
-              ) : null}
-              {picking.it.modifierLists.map((m, k) => {
-                const one = m.max === 1, on = picking.mods[k];
-                return (
-                  <fieldset key={m.id}>
-                    <legend>{m.name} <span>{m.min ? 'Pick one' : 'Optional'}</span></legend>
-                    {one && !m.min ? <label className="choice"><input type="radio" name={`m${k}`} checked={!on.length} onChange={() => pickMod(k, '', m)} />None<em></em></label> : null}
-                    {m.options.map(o => (
-                      <label className="choice" key={o.id}>
-                        <input type={one ? 'radio' : 'checkbox'} name={`m${k}`} checked={on.includes(o.id)} onChange={() => pickMod(k, o.id, m)} />
-                        {o.name}<em>{o.amount ? '+' + usd(o.amount) : ''}</em>
+            {picking.it.sizes.length > 1 ? (
+              <fieldset>
+                <legend>Size</legend>
+                {picking.it.sizes.map(s => (
+                  <label className={`choice${s.soldOut ? ' off' : ''}`} key={s.id}>
+                    <input type="radio" name="size" checked={picking.size === s.id} disabled={s.soldOut} onChange={() => setPicking(p => ({ ...p, size: s.id }))} />
+                    {s.name}<em>{s.soldOut ? 'Sold out' : usd(s.priceCents)}</em>
+                  </label>
+                ))}
+              </fieldset>
+            ) : null}
+            {pickLists.map(l => {
+              const on = picking.mods, full = !l.single && l.maxSelected !== null && l.options.filter(o => on.includes(o.id)).length >= l.maxSelected;
+              return (
+                <fieldset key={l.id}>
+                  <legend>{l.name} <span>{choiceWords(l)}</span></legend>
+                  {picking.missing === l.id ? <p className="msg bad" role="alert">{choiceWords(l)} to add this.</p> : null}
+                  {l.single && !l.minSelected ? <label className="choice"><input type="radio" name={l.id} checked={!l.options.some(o => on.includes(o.id))} onChange={() => pickMod(l, '')} />None<em></em></label> : null}
+                  {l.options.map(o => {
+                    const off = o.soldOut || (full && !on.includes(o.id));
+                    return (
+                      <label className={`choice${off ? ' off' : ''}`} key={o.id}>
+                        <input type={l.single ? 'radio' : 'checkbox'} name={l.id} checked={on.includes(o.id)} disabled={off} onChange={() => pickMod(l, o.id)} />
+                        {o.name}<em>{o.soldOut ? 'Sold out' : o.priceCents ? '+' + usd(o.priceCents) : ''}</em>
                       </label>
-                    ))}
-                  </fieldset>
-                );
-              })}
-            </div>
+                    );
+                  })}
+                </fieldset>
+              );
+            })}
             <div className="foot">
               <div className="oq" role="group" aria-label="Quantity">
                 <button type="button" aria-label="One fewer" onClick={() => setPicking(p => ({ ...p, qty: Math.max(1, p.qty - 1) }))}><i className="ph ph-minus"></i></button>
                 <span>{picking.qty}</span>
                 <button type="button" aria-label="One more" onClick={() => setPicking(p => ({ ...p, qty: Math.min(10, p.qty + 1) }))}><i className="ph ph-plus"></i></button>
               </div>
-              <button className="btn" value="add">Add to order · {usd(pickedEach * picking.qty)}</button>
+              <button className="btn" value="add">Add · {usd(pickedEach * picking.qty)}</button>
             </div>
           </form>
         ) : null}

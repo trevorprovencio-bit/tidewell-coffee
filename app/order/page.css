@@ -1,5 +1,4 @@
-/* Order ahead: the Square menu on the left, the order and pickup details on the right.
-   Payment happens on Square's own checkout page, so no card details touch this site. */
+/* Order ahead: the menu on the left, the order, pickup details and Square's card form on the right. */
 footer { --foot-bg: var(--ink); }
 .oh { padding: 56px 0 32px; }
 .oh h1 { font-size: 60px; line-height: 1; letter-spacing: -0.02em; }
@@ -12,7 +11,7 @@ footer { --foot-bg: var(--ink); }
 .ord .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: start; }
 .jump { position: sticky; top: 96px; z-index: 5; display: flex; gap: 8px; overflow-x: auto; padding: 12px 0; margin-bottom: 8px; background: var(--bg) var(--noise) 0 0 / 240px 240px; scrollbar-width: none; }
 .jump a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: var(--r-pill); box-shadow: var(--hairline); background: var(--paper); font-size: 14px; line-height: 20px; font-weight: 600; }
-.sec { scroll-margin-top: 184px; padding-top: 24px; }
+.sec { scroll-margin-top: 184px; padding: 24px 0 16px; }
 .sec h2 { font-size: 30px; line-height: 36px; letter-spacing: -0.02em; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
 .items { list-style: none; padding: 0; margin: 0; }
 .item { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; width: 100%; padding: 16px 0; border: 0; border-bottom: 1.5px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
@@ -84,3 +83,39 @@ dialog.opt::backdrop { background: rgba(27, 24, 21, 0.56); }
   .done h1 { font-size: 36px; line-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .item .add, .oq button { transition: none; transform: none; } }
+
+/* Paying on the page */
+.wrap.one { display: block !important; }
+.note { background: var(--paper); border-radius: var(--r-xl); box-shadow: var(--outline-ink); padding: 32px; max-width: 560px; } .note p { margin: 8px 0 20px; }
+.ord-wait { min-height: 60vh; }
+.oq button:disabled { opacity: 0.4; cursor: default; }
+.tips { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 8px; } .tips legend { padding: 0; margin-bottom: 4px; font-size: 14px; line-height: 20px; font-weight: 600; }
+.tip-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.tip-row button { min-height: 52px; padding: 4px 0; border: 0; border-radius: var(--r-md); box-shadow: var(--hairline); background: #fff; color: inherit; font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; cursor: pointer; }
+.tip-row small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.tip-row button[aria-pressed="true"] { background: var(--navy); color: var(--cream); } .tip-row button[aria-pressed="true"] small { color: inherit; }
+.tip-row button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.totals { margin: 8px 0 0; padding-top: 12px; border-top: 1.5px solid var(--ink); display: grid; gap: 4px; }
+.totals div { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 24px; } .totals dd { margin: 0; font-variant-numeric: tabular-nums; }
+.totals .total { font-size: 18px; line-height: 28px; font-weight: 600; }
+.cardlabel { display: block; margin-bottom: 4px; font-size: 14px; line-height: 20px; font-weight: 600; } .cardbox { min-height: 116px; }
+.again { margin-left: 4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+/* Following an order */
+.follow { padding: 56px 0 96px; }
+.follow .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: start; }
+.follow-label { font-size: 16px; line-height: 24px; font-weight: 600; }
+.follow h1 { margin-top: 4px; font-size: 60px; line-height: 1; letter-spacing: -0.02em; } .follow .lead { margin-top: 12px; max-width: 560px; font-size: 20px; line-height: 28px; }
+.steps { list-style: none; margin: 32px 0 0; padding: 0; max-width: 560px; border-top: 1.5px solid var(--ink); }
+.steps li { position: relative; padding: 16px 0 16px 32px; border-bottom: 1.5px solid var(--line); } .steps span { display: block; font-size: 14px; line-height: 20px; color: var(--muted); }
+.steps li::before { content: ""; position: absolute; left: 0; top: 21px; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.steps .done { text-align: left; } .steps .done::before { background: var(--navy); box-shadow: none; } .steps .next::before { background: var(--seafoam); }
+.steps .later { color: var(--muted); }
+.follow-note { margin-top: 20px; max-width: 560px; }
+.follow .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+@media (max-width: 900px) { .follow { padding: 32px 0 80px; } .follow .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; } .follow h1 { font-size: 36px; line-height: 40px; } .follow .lead { font-size: 18px; } }
+.oh .fee { margin-top: 12px; }
+/* On a desktop the order scrolls by itself, so Place order is always in reach beside a long menu */
+@media (min-width: 901px) { .ord .cart { max-height: calc(100dvh - 144px); overflow-y: auto; } }
+/* Home Tab sends the first 300 letters of a description, so a long one is shortened here with an ellipsis */
+.item small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }

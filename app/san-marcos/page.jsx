@@ -32,7 +32,7 @@ export default function SanMarcosPage() {
             </div>
             <div className="lp-info">
               <div><h2>Address</h2><address>1215 San Elijo Rd S<br />San Marcos, CA</address></div>
-              <div><h2>Hours</h2>{/* PLACEHOLDER: real San Marcos hours */}<dl><div><dt>Every day</dt><dd>Hours to be added</dd></div></dl></div>
+              <div><h2>Hours</h2><dl><div><dt>Every day</dt><dd>7am to 1pm</dd></div></dl></div>
               <div><h2>Good to know</h2><p>Walk up and order at the cart. Bags of all four coffees are on the counter to take home.</p></div>
             </div>
           </div>

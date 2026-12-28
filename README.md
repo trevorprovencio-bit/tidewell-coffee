@@ -22,13 +22,12 @@ npm run build
 
 The finished site lands in `out/`.
 
-Three settings are read at build time. Put them in `.env.local` on your own machine, or in the host's build settings:
+Two settings are read at build time. Put them in `.env.local` on your own machine, or in the host's build settings:
 
 | Setting | What it is |
 |---|---|
 | `NEXT_PUBLIC_BASE_PATH` | The folder the site is served from. Empty on its own domain, `/tidewell-coffee` on GitHub Pages |
 | `NEXT_PUBLIC_SITE_URL` | The public address, used for link previews |
-| `NEXT_PUBLIC_ORDER_API` | Address of the order server. Leave unset to keep online ordering switched off |
 
 ## Where things are
 
@@ -39,7 +38,8 @@ Three settings are read at build time. Put them in `.env.local` on your own mach
 | Nav, bag, footer and other shared pieces | `components/` |
 | Coffees, locations, nav links | `lib/site.js` |
 | Menu data from Square | `data/square-menu.json`, refreshed by `npm run menu` (see `tools/square-menu-sync.mjs`) |
-| Order server | `order-api/`, with setup steps in its README |
+| Online ordering | `app/order/` and `lib/order.js`. The menu, prices, orders and payments come from Home Tab, through Tidewell's own Square. Home Tab only answers the web address saved for the shop in its admin, so save a new address there before moving the site |
+| Old order server | `order-api/`, never switched on and no longer used |
 | Photos and artwork | `public/assets/` |
 
 Pages link to each other with ordinary anchors, so every page change is a full document load. That keeps each

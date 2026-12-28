@@ -1,5 +1,5 @@
 import './home.css';
-import { ORDER_API, asset, meta, url } from '@/lib/site';
+import { asset, meta, url } from '@/lib/site';
 import Sun from '@/components/Sun';
 import Birds from '@/components/Birds';
 import HeroSea from '@/components/HeroSea';
@@ -34,25 +34,24 @@ export default function HomePage() {
           <div className="wrap">
             <a className="oa reveal" href={url('/order/')}>
               <div>
-                {/* The tag says whether online ordering is switched on yet */}
-                <span className="oa-tag"><span><Sun /></span><span>{ORDER_API ? 'Now open in Oceanside' : 'Opening soon in Oceanside'}</span></span>
+                <span className="oa-tag"><span><Sun /></span><span>Pickup in San Marcos</span></span>
                 <h2>Order ahead.{' '}<br />Skip the line.</h2>
-                <p>Lattes, matcha, cold brew and lemonades from the Tidewell bar at Bodega Market, built your way and waiting when you walk in.</p>
+                <p>Lattes, matcha, cold brew and lemonades from the Tidewell cart in San Elijo Hills, built your way and waiting when you walk up.</p>
                 <span className="btn">Start an order<i className="ph ph-arrow-right"></i></span>
               </div>
               <div className="oa-pics" aria-hidden="true">
-                <img src={asset('assets/photos/bodega/web/barista-matcha.jpg')} alt="" loading="lazy" width="400" height="500" />
+                <img src={asset('assets/photos/web/cart-barista.jpg')} alt="" loading="lazy" width="400" height="500" />
                 {' '}
                 <img src={asset('assets/photos/web/iced-pour.jpg')} alt="" loading="lazy" width="400" height="500" />
                 {' '}
-                <img src={asset('assets/photos/bodega/web/latte-cup.jpg')} alt="" loading="lazy" width="400" height="500" />
+                <img src={asset('assets/photos/web/pour-hot.jpg')} alt="" loading="lazy" width="400" height="500" />
               </div>
             </a>
           </div>
         </section>
         <section id="shop">
           <div className="wrap">
-            <div className="sec-head"><h2>The lineup</h2><p className="muted">Four coffees. Whole bean or ground, all $22.</p></div>
+            <div className="sec-head"><h2>The lineup</h2><p className="muted">Four coffees, $22 for 12 oz. Pick up in San Marcos. Shipping is coming soon.</p></div>
             <Coffees as="rows" />
           </div>
         </section>
@@ -62,7 +61,7 @@ export default function HomePage() {
             <a className="tile reveal" href="#shop" style={{ '--tb': 'var(--olive-deep)', '--tc': 'var(--cream)' }}>
               <h3>Buy some beans</h3>
               <span className="art van"></span>
-              <span className="link">Whole bean or ground<i className="ph ph-arrow-right"></i></span>
+              <span className="link">Pick up in San Marcos<i className="ph ph-arrow-right"></i></span>
             </a>
             {' '}
             <a className="tile reveal" href={url('/menu/')} style={{ '--tb': 'var(--ink)', '--tc': 'var(--cream)' }}>

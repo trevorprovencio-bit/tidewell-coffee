@@ -2,7 +2,6 @@ import './page.css';
 import { COFFEES, asset, meta, url } from '@/lib/site';
 import Birds from '@/components/Birds';
 import Coffees from '@/components/Coffees';
-import AddToBag from './AddToBag';
 
 // One page per coffee, built ahead of time.
 export const generateStaticParams = () => COFFEES.map(c => ({ id: c.id }));
@@ -37,7 +36,14 @@ export default async function ProductPage({ params }) {
                 <div><dt>Profile</dt><dd>{c.roast}</dd></div>
                 <div><dt>Beans</dt><dd>100% arabica</dd></div>
               </dl>
-              <AddToBag id={c.id} />
+              {c.online === false ? (
+                <p className="get">Not available to order online right now.</p>
+              ) : (
+                <div className="get">
+                  <a className="btn" href={url('/order/#beans')}>Order for pickup<i className="ph ph-arrow-right"></i></a>
+                  <p>Pick it up at the San Marcos cart. Shipping is coming soon.</p>
+                </div>
+              )}
               <ul className="perks">
                 <li><i className="ph ph-fire"></i>Roasted in small batches in San Diego County</li>
                 <li><i className="ph ph-storefront"></i>Also on the shelf in San Marcos and Oceanside</li>

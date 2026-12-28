@@ -12,15 +12,7 @@ footer { --foot-bg: var(--ink); }
 .pdp dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 40px; margin: 32px 0; padding: 24px 0; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
 .pdp dt { font-size: 12px; line-height: 16px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 .pdp dd { margin: 4px 0 0; font-weight: 600; }
-.pdp fieldset { border: 0; padding: 0; margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 8px; }
-.pdp legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
-.chip { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 16px; border-radius: var(--r-md); box-shadow: var(--outline-ink); font-weight: 500; cursor: pointer; transition: background-color 300ms var(--ease), color 300ms var(--ease); }
-.chip input { position: absolute; opacity: 0; pointer-events: none; }
-.chip:has(:checked) { background: var(--ink); color: var(--cream); }
-.chip:has(:focus-visible) { outline: 2px solid var(--navy); outline-offset: 4px; }
-.buy { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.buy .qty { margin: 0; } .buy .qty button { width: 48px; height: 48px; }
-.buy .btn { flex: 1; justify-content: center; min-width: 200px; }
+.get p { margin-top: 12px; color: var(--muted); }
 .perks { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 12px; }
 .perks li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; } .perks i { font-size: 24px; color: var(--navy); }
 #more { background: var(--paper); }
