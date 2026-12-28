@@ -206,7 +206,7 @@ export default function Order() {
         <section className="oh">
           <div className="wrap">
             <h1>Order ahead</h1>
-            <p className="lead">Pick up at the Tidewell cart, {CART_SPOT.addr[0]} in San Marcos. Order here, pay here, skip the line.</p>
+            <p className="lead">Pick up at the Tidewell cart, {CART_SPOT.addr[0]} in San Marcos. Order here, pay here, skip the line. Ordering ahead at Oceanside is coming soon.</p>
             {down && !shop ? null : <p className={`status${shop && !shop.pickup.open ? ' shut' : ''}`} role="status">{status}</p>}
             {shop?.fee ? <p className="fine fee">Each order has a {usd(shop.fee.cents)} online ordering fee. It covers the ordering service, not the menu prices.</p> : null}
           </div>

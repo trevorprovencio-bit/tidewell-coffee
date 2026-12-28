@@ -38,7 +38,7 @@ export default function OceansidePage() {
               <div><h2>Hours</h2><dl><div><dt>Monday to Saturday</dt><dd>7am to 3pm</dd></div><div><dt>Sunday</dt><dd>8am to 2pm</dd></div></dl></div>
               <div>
                 <h2>Good to know</h2>
-                <p>Order at the counter inside the market. Sandwiches and juices for a group can be booked through catering.</p>
+                <p>Ordering ahead here is coming soon. For now, order at the counter inside the market. Sandwiches and juices for a group can be booked through catering.</p>
               </div>
             </div>
           </div>
