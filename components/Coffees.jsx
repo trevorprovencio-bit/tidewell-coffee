@@ -10,7 +10,7 @@ export default function Coffees({ as = 'cards', skip }) {
           <div className="row-img"><img src={asset(`assets/label-${c.id}.jpg`)} alt={`${c.name} bag label`} loading="lazy" /></div>
           <div className="row-copy"><h3>{c.name}</h3><p className="row-notes">{c.notes}.</p>
             <dl><div><dt>Origin</dt><dd>{c.origin}</dd></div><div><dt>Profile</dt><dd>{c.roast}</dd></div><div><dt>Bag</dt><dd>12 oz, ${c.price}</dd></div></dl>
-            <span className="btn">Shop {c.name}<i className="ph ph-arrow-right"></i></span>
+            <span className="btn">See {c.name}<i className="ph ph-arrow-right"></i></span>
           </div>
         </a>
       ))}

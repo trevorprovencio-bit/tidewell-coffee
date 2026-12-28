@@ -85,6 +85,15 @@ export default function Order() {
   useEffect(() => { if (picking && !dialog.current.open) dialog.current.showModal(); }, [picking]);
   useEffect(() => { if (!flash) return; const t = setTimeout(() => setFlash(null), 900); return () => clearTimeout(t); }, [flash]);
 
+  // The coffee pages link to /order/#beans, the bags on the menu
+  const jumped = useRef(false);
+  useEffect(() => {
+    if (!shop || placed || jumped.current) return;
+    jumped.current = true;
+    const at = location.hash === '#beans' ? shop.menu.findIndex(s => /bean/i.test(s.category)) : -1;
+    if (at >= 0) document.getElementById(`sec-${at}`)?.scrollIntoView();
+  }, [shop, placed]);
+
   const count = lines.reduce((n, l) => n + l.qty, 0), subtotal = lines.reduce((n, l) => n + l.each * l.qty, 0);
   const slots = shop?.pickup.slots ?? [];
   const times = [...(shop?.pickup.open ? [['asap', `Soonest, about ${shop.shop.prepMinutes} min`]] : []), ...slots.map(s => [s.at, s.label])];

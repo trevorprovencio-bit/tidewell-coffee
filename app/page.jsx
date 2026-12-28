@@ -51,7 +51,7 @@ export default function HomePage() {
         </section>
         <section id="shop">
           <div className="wrap">
-            <div className="sec-head"><h2>The lineup</h2><p className="muted">Four coffees. Whole bean or ground, all $22.</p></div>
+            <div className="sec-head"><h2>The lineup</h2><p className="muted">Four coffees, $22 for 12 oz. Pick up in San Marcos. Shipping is coming soon.</p></div>
             <Coffees as="rows" />
           </div>
         </section>
@@ -61,7 +61,7 @@ export default function HomePage() {
             <a className="tile reveal" href="#shop" style={{ '--tb': 'var(--olive-deep)', '--tc': 'var(--cream)' }}>
               <h3>Buy some beans</h3>
               <span className="art van"></span>
-              <span className="link">Whole bean or ground<i className="ph ph-arrow-right"></i></span>
+              <span className="link">Pick up in San Marcos<i className="ph ph-arrow-right"></i></span>
             </a>
             {' '}
             <a className="tile reveal" href={url('/menu/')} style={{ '--tb': 'var(--ink)', '--tc': 'var(--cream)' }}>

@@ -117,3 +117,5 @@ dialog.opt::backdrop { background: rgba(27, 24, 21, 0.56); }
 .oh .fee { margin-top: 12px; }
 /* On a desktop the order scrolls by itself, so Place order is always in reach beside a long menu */
 @media (min-width: 901px) { .ord .cart { max-height: calc(100dvh - 144px); overflow-y: auto; } }
+/* Home Tab sends the first 300 letters of a description, so a long one is shortened here with an ellipsis */
+.item small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
