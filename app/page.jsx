@@ -1,5 +1,5 @@
 import './home.css';
-import { ORDER_URL, asset, meta, url } from '@/lib/site';
+import { asset, meta, url } from '@/lib/site';
 import Sun from '@/components/Sun';
 import Birds from '@/components/Birds';
 import HeroSea from '@/components/HeroSea';
@@ -32,7 +32,7 @@ export default function HomePage() {
         <div className="rule"><span>Small batch</span><span>100% arabica</span><span>Net wt. 12 oz</span></div>
         <section className="oa-sec">
           <div className="wrap">
-            <a className="oa reveal" href={ORDER_URL}>
+            <a className="oa reveal" href={url('/order/')}>
               <div>
                 <span className="oa-tag"><span><Sun /></span><span>Pickup in San Marcos</span></span>
                 <h2>Order ahead.{' '}<br />Skip the line.</h2>

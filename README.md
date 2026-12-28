@@ -38,7 +38,7 @@ Two settings are read at build time. Put them in `.env.local` on your own machin
 | Nav, bag, footer and other shared pieces | `components/` |
 | Coffees, locations, nav links | `lib/site.js` |
 | Menu data from Square | `data/square-menu.json`, refreshed by `npm run menu` (see `tools/square-menu-sync.mjs`) |
-| Online ordering | Tidewell's Home Tab order page. The address is `ORDER_URL` in `lib/site.js`; `/order/` forwards to it |
+| Online ordering | `app/order/` and `lib/order.js`. The menu, prices, orders and payments come from Home Tab, through Tidewell's own Square. Home Tab only answers the web address saved for the shop in its admin, so save a new address there before moving the site |
 | Old order server | `order-api/`, never switched on and no longer used |
 | Photos and artwork | `public/assets/` |
 
