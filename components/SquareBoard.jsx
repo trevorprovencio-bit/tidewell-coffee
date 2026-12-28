@@ -5,7 +5,7 @@ import Sun from './Sun';
 // Which Square categories go in which column. A category Square adds later lands in the last column.
 const COLUMNS = [['Specialty Lattes'], ['Coffees', 'Matcha'], ['Teas & Refreshers', 'Whole Bean Coffee']];
 // Square's sold out switch stays on until someone clears it at the register, and the menu is only
-// pulled now and then, so the board lists prices and leaves "sold out" to the counter. The order page does use it.
+// pulled now and then, so the board lists prices and leaves "sold out" to the counter.
 const SHOW_SOLD_OUT = false;
 const money = cents => (cents / 100).toFixed(2);
 const uniq = a => [...new Set(a)];

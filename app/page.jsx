@@ -1,5 +1,5 @@
 import './home.css';
-import { ORDER_API, asset, meta, url } from '@/lib/site';
+import { ORDER_URL, asset, meta, url } from '@/lib/site';
 import Sun from '@/components/Sun';
 import Birds from '@/components/Birds';
 import HeroSea from '@/components/HeroSea';
@@ -32,20 +32,19 @@ export default function HomePage() {
         <div className="rule"><span>Small batch</span><span>100% arabica</span><span>Net wt. 12 oz</span></div>
         <section className="oa-sec">
           <div className="wrap">
-            <a className="oa reveal" href={url('/order/')}>
+            <a className="oa reveal" href={ORDER_URL}>
               <div>
-                {/* The tag says whether online ordering is switched on yet */}
-                <span className="oa-tag"><span><Sun /></span><span>{ORDER_API ? 'Now open in Oceanside' : 'Opening soon in Oceanside'}</span></span>
+                <span className="oa-tag"><span><Sun /></span><span>Pickup in San Marcos</span></span>
                 <h2>Order ahead.{' '}<br />Skip the line.</h2>
-                <p>Lattes, matcha, cold brew and lemonades from the Tidewell bar at Bodega Market, built your way and waiting when you walk in.</p>
+                <p>Lattes, matcha, cold brew and lemonades from the Tidewell cart in San Elijo Hills, built your way and waiting when you walk up.</p>
                 <span className="btn">Start an order<i className="ph ph-arrow-right"></i></span>
               </div>
               <div className="oa-pics" aria-hidden="true">
-                <img src={asset('assets/photos/bodega/web/barista-matcha.jpg')} alt="" loading="lazy" width="400" height="500" />
+                <img src={asset('assets/photos/web/cart-barista.jpg')} alt="" loading="lazy" width="400" height="500" />
                 {' '}
                 <img src={asset('assets/photos/web/iced-pour.jpg')} alt="" loading="lazy" width="400" height="500" />
                 {' '}
-                <img src={asset('assets/photos/bodega/web/latte-cup.jpg')} alt="" loading="lazy" width="400" height="500" />
+                <img src={asset('assets/photos/web/pour-hot.jpg')} alt="" loading="lazy" width="400" height="500" />
               </div>
             </a>
           </div>

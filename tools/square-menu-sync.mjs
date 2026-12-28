@@ -5,7 +5,7 @@
 //   node tools/square-menu-sync.mjs --from a.json   from saved Square responses (catalog searches and a location), any order
 //
 // It writes data/square-menu.json: the menu as plain data, with sizes, add-ons, stock and opening hours.
-// The order page and the Oceanside menu board are both built from that file, so rebuild the site after it changes.
+// The Oceanside menu board is built from that file, so rebuild the site after it changes.
 //
 // The token never reaches the browser.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
