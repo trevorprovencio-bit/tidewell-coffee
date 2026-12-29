@@ -1,8 +1,10 @@
 import './page.css';
-import { asset, meta, url } from '@/lib/site';
+import { LOCATIONS, asset, meta, url } from '@/lib/site';
 import Birds from '@/components/Birds';
 import SquareBoard from '@/components/SquareBoard';
 import Locations from '@/components/Locations';
+
+const { order } = LOCATIONS.find(l => l.id === 'oceanside');
 
 export const metadata = meta({
   title: "Oceanside at Bodega Market | Tidewell Coffee Co.",
@@ -25,6 +27,7 @@ export default function OceansidePage() {
                   Our second home. Tidewell coffee on the bar of a family owned market, with juice, sandwiches and shelves worth a look.
                 </p>
                 <p className="lp-acts">
+                  {order ? <a className="btn" href={url('/order/?at=oceanside')}>Order ahead<i className="ph ph-arrow-right"></i></a> : null}
                   <a className="btn" href="https://www.google.com/maps/search/?api=1&query=Bodega+Market+3529+Cannon+Rd+Oceanside+CA" target="_blank" rel="noopener">
                     Get directions
                     <i className="ph ph-arrow-up-right"></i>
@@ -38,7 +41,7 @@ export default function OceansidePage() {
               <div><h2>Hours</h2><dl><div><dt>Monday to Saturday</dt><dd>7am to 3pm</dd></div><div><dt>Sunday</dt><dd>8am to 2pm</dd></div></dl></div>
               <div>
                 <h2>Good to know</h2>
-                <p>Ordering ahead here is coming soon. For now, order at the counter inside the market. Sandwiches and juices for a group can be booked through catering.</p>
+                <p>{order ? 'Order ahead and pick it up at the counter inside the market.' : 'Ordering ahead here is coming soon. For now, order at the counter inside the market.'} Sandwiches and juices for a group can be booked through catering.</p>
               </div>
             </div>
           </div>

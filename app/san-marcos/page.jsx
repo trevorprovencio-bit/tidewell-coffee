@@ -22,6 +22,7 @@ export default function SanMarcosPage() {
                 <p className="place">At The Sanctuary by The Lost Abbey</p>
                 <p className="sub">The original Tidewell cart, parked in San Elijo Hills and pouring to order.</p>
                 <p className="lp-acts">
+                  <a className="btn" href={url('/order/?at=san-marcos')}>Order ahead<i className="ph ph-arrow-right"></i></a>
                   <a className="btn" href="https://www.google.com/maps/search/?api=1&query=1215+San+Elijo+Rd+S+San+Marcos+CA" target="_blank" rel="noopener">
                     Get directions
                     <i className="ph ph-arrow-up-right"></i>
@@ -33,7 +34,7 @@ export default function SanMarcosPage() {
             <div className="lp-info">
               <div><h2>Address</h2><address>1215 San Elijo Rd S<br />San Marcos, CA</address></div>
               <div><h2>Hours</h2><dl><div><dt>Every day</dt><dd>7am to 1pm</dd></div></dl></div>
-              <div><h2>Good to know</h2><p>Walk up and order at the cart. Bags of all four coffees are on the counter to take home.</p></div>
+              <div><h2>Good to know</h2><p>Walk up and order at the cart, or order ahead and skip the line. Bags of all four coffees are on the counter to take home.</p></div>
             </div>
           </div>
         </section>
