@@ -40,7 +40,7 @@ export default async function ProductPage({ params }) {
                 <p className="get">Not available to order online right now.</p>
               ) : (
                 <div className="get">
-                  <a className="btn" href={url('/order/#beans')}>Order for pickup<i className="ph ph-arrow-right"></i></a>
+                  <a className="btn" href={url('/order/?at=san-marcos#beans')}>Order for pickup<i className="ph ph-arrow-right"></i></a>
                   <p>Pick it up at the San Marcos cart. Shipping is coming soon.</p>
                 </div>
               )}

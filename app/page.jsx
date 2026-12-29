@@ -1,5 +1,5 @@
 import './home.css';
-import { asset, meta, url } from '@/lib/site';
+import { asset, meta, url, orderPlaces } from '@/lib/site';
 import Sun from '@/components/Sun';
 import Birds from '@/components/Birds';
 import HeroSea from '@/components/HeroSea';
@@ -34,7 +34,7 @@ export default function HomePage() {
           <div className="wrap">
             <a className="oa reveal" href={url('/order/')}>
               <div>
-                <span className="oa-tag"><span><Sun /></span><span>Pickup in San Marcos</span></span>
+                <span className="oa-tag"><span><Sun /></span><span>Pickup in {orderPlaces}</span></span>
                 <h2>Order ahead.{' '}<br />Skip the line.</h2>
                 <p>Lattes, matcha, cold brew and lemonades from the Tidewell cart in San Elijo Hills, built your way and waiting when you walk up.</p>
                 <span className="btn">Start an order<i className="ph ph-arrow-right"></i></span>

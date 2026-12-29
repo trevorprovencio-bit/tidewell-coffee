@@ -1,12 +1,10 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { loadOrder, usd } from '@/lib/order';
-import { LOCATIONS, url } from '@/lib/site';
-
-const SPOT = LOCATIONS.find(l => l.id === 'san-marcos');
+import { url } from '@/lib/site';
 
 // An order after it's placed: what's happening with it, and the receipt. It checks again while the order is on its way.
-export default function Placed({ id }) {
+export default function Placed({ id, at }) {
   const [order, setOrder] = useState(null);
   const [problem, setProblem] = useState('');
   useEffect(() => {
@@ -15,7 +13,7 @@ export default function Placed({ id }) {
       clearTimeout(timer);
       let again = true;
       try {
-        const r = await loadOrder(id);
+        const r = await loadOrder(at.order, id);
         if (stop) return;
         if (r.status === 200) { setOrder(r.body); setProblem(''); again = r.body.open; }
         else if (r.status === 404) { setProblem('missing'); again = false; }
@@ -27,14 +25,14 @@ export default function Placed({ id }) {
     look();
     document.addEventListener('visibilitychange', back);
     return () => { stop = true; clearTimeout(timer); document.removeEventListener('visibilitychange', back); };
-  }, [id]);
+  }, [id, at]);
   const fresh = <a className="btn ghost" href={url('/order/')} onClick={e => { e.preventDefault(); location.hash = ''; scrollTo(0, 0); }}>Start another order</a>;
 
   if (!order) return (
     <main id="main"><section className="done"><div className="wrap">
       <span className="art sun" aria-hidden="true"></span>
       <h1>{problem === 'missing' ? 'We can\'t find that order.' : problem ? 'We lost the connection.' : 'Getting your order.'}</h1>
-      <p role="status">{problem === 'missing' ? 'The link may be cut short. Ask at the cart if you placed one.' : problem ? 'We\'ll keep trying. Your order isn\'t affected.' : 'One moment.'}</p>
+      <p role="status">{problem === 'missing' ? `The link may be cut short. Ask at ${at.spot} if you placed one.` : problem ? 'We\'ll keep trying. Your order isn\'t affected.' : 'One moment.'}</p>
       {problem === 'missing' ? fresh : null}
     </div></section></main>
   );
@@ -54,7 +52,7 @@ export default function Placed({ id }) {
               </ol>
             ) : null}
             {order.notes.map(n => <p className="follow-note" key={n.title}><b>{n.title}</b><br />{n.body}</p>)}
-            <div className="acts"><a className="btn" href={SPOT.map} target="_blank" rel="noopener">Directions to the cart<i className="ph ph-arrow-up-right"></i></a>{fresh}</div>
+            <div className="acts"><a className="btn" href={at.map} target="_blank" rel="noopener">Directions to {at.spot}<i className="ph ph-arrow-up-right"></i></a>{fresh}</div>
           </div>
           <aside className="cart" aria-labelledby="receipt-h">
             <h2 id="receipt-h">{order.receipt.number}</h2>
